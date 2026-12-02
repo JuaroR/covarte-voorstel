@@ -70,6 +70,10 @@ h1{margin:0;color:#000;font-weight:600;font-size:clamp(40px,4.4vw,64px);line-hei
 .step{display:flex;flex-direction:column;gap:8px;padding-top:20px;border-top:2px solid #000}
 .step .n{font-weight:300;font-size:12px;letter-spacing:3px}
 .grid{display:grid;gap:8px}
+.cchip{display:flex;align-items:center;gap:14px;background:#f3f3f4;padding:18px 20px;min-height:72px;color:#000;font-size:16px;line-height:22px;text-decoration:none}
+.cchip:hover,.vcard:hover{background:#ededed}
+.vcard{display:flex;flex-direction:column;gap:10px;background:#f3f3f4;padding:24px 20px;color:#545454;font-size:14px;line-height:22px;text-decoration:none}
+.vcard b{color:#000;font-weight:600;font-size:17px;line-height:24px}
 figure{margin:0;display:flex;flex-direction:column;gap:10px}
 figcaption{color:#000;font-size:15px;line-height:22px}
 figcaption span{color:#6b6b6b;font-size:13px}
@@ -408,6 +412,25 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <figure><div style="aspect-ratio:4/3;overflow:hidden"><img class="img" src="assets/img/realisatie_kantoor_glaskader.jpg" alt=""></div><figcaption>Kantoor<br><span>Bedrijfsgebouwen</span></figcaption></figure>
 </div>
 </div>
+<div class="ex">
+<div class="ex-label"><b>Compact met icoon, horizontaal</b><span>icoon naast tekst · klikbaar · bijvoorbeeld de collecties</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+<a class="cchip" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg>Basic</a>
+<a class="cchip" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg>Titan</a>
+<a class="cchip" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg>Bluestone</a>
+<a class="cchip" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg>Marmi</a>
+<a class="cchip" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg>Lava</a>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Compact met icoon, verticaal</b><span>icoon boven tekst, met korte uitleg</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+<a class="vcard" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><b>Kleurvast</b><span>Geen verkleuring door zon of regen.</span></a>
+<a class="vcard" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2 3 4 .5-3 0-5 0-8z"/></svg><b>Onbrandbaar</b><span>Keramiek brandt niet.</span></a>
+<a class="vcard" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><b>Onderhoudsarm</b><span>Afspuiten met water volstaat.</span></a>
+<a class="vcard" href="#card-grid"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#002f4d" stroke-width="1.4"><path d="M5 19 19 5M8 16h6M11 13h6M14 10h4"/></svg><b>Licht</b><span>Lichter dan natuursteen.</span></a>
+</div>
+</div>
 </section>
 
 <!-- 07 Gallery -->
@@ -511,6 +534,18 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <div style="color:#fff;font-weight:600;font-size:clamp(28px,3.2vw,44px);line-height:1.1;letter-spacing:-0.75px">Kleur en textuur beoordeel je het best in het echt</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><span class="btn btn-white">Vraag gratis stalen aan</span></div>
 </div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Met foto ernaast</b><span>lichtgrijs, tekst links, foto rechts</span></div>
+<div class="frame grey pad" style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:center">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+<p class="label">Gratis gevelbrochure</p>
+<div class="h2" style="font-size:clamp(26px,2.6vw,36px)">Alles over de keramische gevel, in één brochure</div>
+<p class="p">Om rustig door te nemen met je architect of bouwheer.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn btn-black">Download de brochure</span><span class="btn btn-line">Vraag stalen aan</span></div>
+</div>
+<div style="flex:1 1 300px"><div style="aspect-ratio:4/3;overflow:hidden"><img class="img" src="assets/img/brochure_cover.jpg" alt="Cover van de gevelbrochure"></div></div>
 </div>
 </div>
 <div class="ex">

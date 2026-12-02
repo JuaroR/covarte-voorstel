@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600&display=swap">
+<title>Covarte – Modules en opties</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f3f4;color:#545454;font-family:'Jost',Futura,sans-serif;font-size:16px;line-height:26px}
+a{color:#000}
+img{display:block}
+.img{display:block;width:100%;height:100%;object-fit:cover}
+.layout{display:flex;align-items:flex-start;max-width:1520px;margin:0 auto}
+.side{position:sticky;top:0;flex:0 0 260px;height:100vh;overflow:auto;padding:32px 24px;border-right:1px solid #dcdcdc;background:#f3f3f4}
+.side a{display:flex;gap:10px;align-items:baseline;color:#3a3a3a;text-decoration:none;font-size:15px;line-height:22px;padding:6px 0}
+.side a:hover{color:#000}
+.side .n{flex:0 0 22px;font-weight:300;font-size:12px;letter-spacing:1px;color:#878787}
+.side .grp{margin:24px 0 6px;font-weight:300;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#878787}
+main{flex:1 1 auto;min-width:0;padding:48px clamp(16px,4vw,56px) 120px}
+.intro{max-width:880px;display:flex;flex-direction:column;gap:16px;padding-bottom:40px}
+.label{font-weight:300;font-size:13px;line-height:22px;letter-spacing:3px;text-transform:uppercase;margin:0;color:#545454}
+h1{margin:0;color:#000;font-weight:600;font-size:clamp(40px,4.4vw,64px);line-height:1.05;letter-spacing:-1px}
+.lead{margin:0;font-size:19px;line-height:31px;color:#3a3a3a}
+.mod{background:#fff;margin-top:24px;scroll-margin-top:24px}
+.mod-head{display:flex;flex-wrap:wrap;gap:16px 40px;padding:32px 32px 24px;border-bottom:1px solid #ededed}
+.mod-title{flex:1 1 320px;display:flex;flex-direction:column;gap:8px}
+.mod-title h2{margin:0;color:#000;font-weight:600;font-size:32px;line-height:38px;letter-spacing:-0.5px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mod-title p{margin:0;max-width:620px}
+.badge{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;font-weight:400;font-size:12px;letter-spacing:1px;text-transform:uppercase;border:1px solid currentColor}
+.b-ok{color:#4a6445}.b-ext{color:#996b24}.b-new{color:#002f4d}
+.opts{flex:1 1 360px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline}
+.opt b{flex:0 0 140px;font-weight:600;font-size:14px;color:#000}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;background:#f3f3f4;font-size:14px;color:#000}
+.chip.new{background:#f0f6fa;color:#002f4d}
+.ex{padding:28px 32px 32px;display:flex;flex-direction:column;gap:12px}
+.ex + .ex{border-top:1px solid #ededed}
+.ex-label{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;font-size:14px;line-height:22px}
+.ex-label b{color:#000;font-weight:600}
+.frame{background:#fff;border:1px solid #ededed;overflow:hidden;position:relative}
+.frame.grey{background:#f3f3f4}
+.pad{padding:clamp(20px,3vw,40px)}
+.h2{margin:0;color:#000;font-weight:600;font-size:clamp(28px,2.6vw,40px);line-height:1.08;letter-spacing:-0.75px}
+.h3{margin:0;color:#000;font-weight:400;font-size:20px;line-height:28px}
+.p{margin:0;font-size:16px;line-height:26px;color:#3a3a3a}
+.split{display:flex;flex-wrap:wrap}
+.split > .a{flex:1 1 280px;min-width:0;padding-right:clamp(16px,3vw,40px);border-right:1px solid #c4c4c4}
+.split > .b{flex:2 1 380px;min-width:0;padding-left:clamp(16px,3vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;font-family:inherit;font-weight:600;font-size:15px;letter-spacing:0.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background-color .2s}
+.btn-black{background:#1f1f1f;color:#fff}.btn-black:hover{background:#000}
+.btn-navy{background:#002f4d;color:#fff}.btn-navy:hover{background:#001c2e}
+.btn-line{border-color:#1f1f1f;color:#000;background:transparent}.btn-line:hover{background:#ededed}
+.btn-white{background:#fff;color:#000}.btn-white:hover{background:#ededed}
+.btn-gw{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}.btn-gw:hover{background:rgba(255,255,255,.12)}
+.item{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-bottom:1px solid #c4c4c4}
+.item b{display:flex;gap:12px;align-items:center;color:#000;font-weight:400;font-size:17px;line-height:24px}
+.item span{padding-left:22px;font-size:14px;line-height:22px;color:#3a3a3a}
+.mk{flex:0 0 10px;height:10px;background:#000}
+.mk.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mk.ci{border-radius:50%}
+.fact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding:16px 0;border-top:1px solid #c4c4c4}
+.fact .v{color:#000;font-weight:600;font-size:28px;line-height:1.1}
+.fact .l{font-weight:300;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
+.step{display:flex;flex-direction:column;gap:8px;padding-top:20px;border-top:2px solid #000}
+.step .n{font-weight:300;font-size:12px;letter-spacing:3px}
+.grid{display:grid;gap:8px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:#000;font-size:15px;line-height:22px}
+figcaption span{color:#6b6b6b;font-size:13px}
+.tag{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid #c4c4c4;font-size:13px;color:#000;background:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:170px;grid-auto-flow:dense;gap:6px}
+.gal .tall{grid-row:span 2}.gal .wide{grid-column:span 2}
+.tile{position:relative;overflow:hidden;background:#dcdcdc;border:0;padding:0;cursor:pointer;width:100%;height:100%}
+.tile img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.04)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px;color:#3a3a3a}
+.field input,.field select{font:inherit;font-size:16px;color:#000;border:1px solid #c4c4c4;background:#fff;min-height:44px;padding:0 12px;border-radius:0}
+.req{color:#943f2e}
+.contact{display:flex;gap:16px;align-items:flex-start;background:#f3f3f4;padding:16px 20px}
+.avatar{flex:0 0 56px;height:56px;border-radius:50%;background:#c4c4c4}
+.swatch{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:18px}
+.swatch i{display:block;height:56px;border:1px solid #ededed}
+.note{font-size:14px;line-height:22px;color:#545454;background:#f3f3f4;padding:12px 16px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px}
+.lb img{max-width:min(1100px,100%);max-height:calc(100vh - 160px);object-fit:contain}
+.lbbtn{width:44px;height:44px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;font-size:18px}
+@media (max-width:1000px){.side{display:none}}
+@media (max-width:700px){.split > .a{border-right:0;padding-right:0;padding-bottom:16px}.split > .b{padding-left:0}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.opt b{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="side" aria-label="Modules">
+<img src="assets/img/Logo_Covarte_Grey_RGB.png" alt="Covarte" style="height:20px;width:auto;margin-bottom:24px">
+<a href="index.html" style="font-size:14px;color:#6b6b6b">← Alle pagina's</a>
+<div class="grp">Basis</div>
+<a href="#basis"><span class="n">00</span>Kleur, type en knoppen</a>
+<div class="grp">Modules</div>
+<a href="#navigation"><span class="n">01</span>Navigation</a>
+<a href="#custom-image"><span class="n">02</span>Custom Image</a>
+<a href="#rich-text"><span class="n">03</span>Rich Text</a>
+<a href="#featured-list"><span class="n">04</span>Featured List</a>
+<a href="#card-grid"><span class="n">05</span>Card Grid</a>
+<a href="#gallery"><span class="n">06</span>Image gallery</a>
+<a href="#video"><span class="n">07</span>Video</a>
+<a href="#button-group"><span class="n">08</span>Button Group</a>
+<a href="#form"><span class="n">09</span>Form</a>
+<a href="#footer"><span class="n">10</span>Footer</a>
+</aside>
+
+<main>
+<section class="intro">
+<p class="label">Covarte · HubSpot-thema</p>
+<h1>Modules en opties</h1>
+<p class="lead">De landingspagina's zijn opgebouwd uit tien modules. Negen bestaan al uit het thema van Energetica Natura, één is nieuw. Per module zie je wat je in HubSpot kunt instellen en hoe dat eruitziet. Dezelfde modules worden later in de stijl van Coeck gezet.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px">
+<span><span class="badge b-ok">Bestaat</span> &nbsp;klaar voor gebruik</span>
+<span><span class="badge b-ext">Uitbreiding</span> &nbsp;bestaande module met nieuwe opties</span>
+<span><span class="badge b-new">Nieuw</span> &nbsp;nog te bouwen</span>
+<span><span class="chip new">blauwe chip</span> &nbsp;= nieuwe optie</span>
+</div>
+</section>
+
+<!-- 00 Basis -->
+<section class="mod" id="basis">
+<div class="mod-head">
+<div class="mod-title"><p class="label">00</p><h2>Kleur, type en knoppen</h2><p>De stijl komt uit de design tokens. Voor Coeck wisselen alleen deze waarden, de modules blijven gelijk.</p></div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Kleuren</b><span>Grijs, wit en zwart als basis. Navy als accent voor CTA's.</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">
+<div class="swatch"><i style="background:#000"></i><b style="color:#000">Zwart</b>Titels</div>
+<div class="swatch"><i style="background:#545454"></i><b style="color:#000">Donkergrijs</b>Lopende tekst</div>
+<div class="swatch"><i style="background:#878787"></i><b style="color:#000">Merkgrijs</b>Logo, lijnen</div>
+<div class="swatch"><i style="background:#f3f3f4"></i><b style="color:#000">Lichtgrijs</b>Achtergrond</div>
+<div class="swatch"><i style="background:#fff"></i><b style="color:#000">Wit</b>Achtergrond</div>
+<div class="swatch"><i style="background:#002f4d"></i><b style="color:#000">Navy</b>Accent, CTA</div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Typografie</b><span>Futura (hier getoond in Jost): Demi voor titels, Book voor tekst, Light voor labels.</span></div>
+<div class="frame pad" style="display:flex;flex-direction:column;gap:14px">
+<div style="color:#000;font-weight:600;font-size:56px;line-height:1.1;letter-spacing:-1px">Display / H1</div>
+<div class="h2">H2 – sectietitel</div>
+<div style="color:#000;font-size:22px;line-height:28px">H4 – tussenkop</div>
+<p class="label">H6 – label in kapitalen</p>
+<p class="p" style="max-width:560px">Lopende tekst in Futura Book, 16/28. Rustig en goed leesbaar naast grote beelden.</p>
+</div>
+</div>
+</section>
+
+<!-- 01 Navigation -->
+<section class="mod" id="navigation">
+<div class="mod-head">
+<div class="mod-title"><p class="label">01</p><h2>Navigation <span class="badge b-ext">Uitbreiding</span></h2><p>Bovenaan transparant over de hero. Na het scrollen wordt het een zwevende witte box die bovenaan blijft staan.</p></div>
+<div class="opts">
+<div class="opt"><b>Links</b><span class="chip">3–6 menulinks</span><span class="chip">ankers of pagina's</span></div>
+<div class="opt"><b>Knop</b><span class="chip">0–1 CTA</span></div>
+<div class="opt"><b>Bovenaan</b><span class="chip new">transparant op foto</span><span class="chip new">transparant op licht</span></div>
+<div class="opt"><b>Na scrollen</b><span class="chip new">zwevende box</span></div>
+<div class="opt"><b>Mobiel</b><span class="chip">menuknop + uitklapmenu</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Bovenaan, op een foto</b></div>
+<div class="frame" style="height:140px">
+<img class="img" src="assets/img/hero_appartementsgebouw.jpg" alt="" style="position:absolute;inset:0;object-position:center 30%">
+<div style="position:absolute;inset:0;background:rgba(0,0,0,.55)"></div>
+<div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;flex-wrap:wrap">
+<img src="assets/img/Logo_Covarte_White_RGB.png" alt="Covarte" style="height:20px;width:auto">
+<div style="display:flex;gap:24px;align-items:center;color:#fff;font-size:14px;flex-wrap:wrap"><span>Voordelen</span><span>Materiaal</span><span>Realisaties</span><span class="btn btn-white" style="min-height:40px;font-size:14px">Download brochure</span></div>
+</div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Na scrollen: zwevende box</b></div>
+<div class="frame grey" style="padding:16px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;padding:12px 12px 12px 24px;box-shadow:0 12px 32px -16px rgba(0,28,46,.28);flex-wrap:wrap">
+<img src="assets/img/Logo_Covarte_Grey_RGB.png" alt="Covarte" style="height:20px;width:auto">
+<div style="display:flex;gap:24px;align-items:center;color:#000;font-size:14px;flex-wrap:wrap"><span>Voordelen</span><span>Materiaal</span><span>Realisaties</span><span class="btn btn-black" style="min-height:40px;font-size:14px">Download brochure</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 02 Custom Image -->
+<section class="mod" id="custom-image">
+<div class="mod-head">
+<div class="mod-title"><p class="label">02</p><h2>Custom Image <span class="badge b-ext">Uitbreiding</span></h2><p>Een foto die altijd mooi de gekozen ratio vult. Nieuw: tekst en knoppen op het beeld, voor de hero.</p></div>
+<div class="opts">
+<div class="opt"><b>Ratio</b><span class="chip">16:9</span><span class="chip">4:3</span><span class="chip">1:1</span><span class="chip">4:5</span><span class="chip new">schermvullend</span></div>
+<div class="opt"><b>Tekst op beeld</b><span class="chip new">label</span><span class="chip new">titel</span><span class="chip new">feitenlijst</span><span class="chip new">Button Group</span></div>
+<div class="opt"><b>Overlay</b><span class="chip new">licht</span><span class="chip new">middel</span><span class="chip new">donker</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Hero</b><span>schermvullend, overlay donker, tekst op beeld</span></div>
+<div class="frame" style="height:420px;display:flex;flex-direction:column;justify-content:flex-end">
+<img class="img" src="assets/img/hero_appartementsgebouw.jpg" alt="Appartementsgebouw met keramische gevelbekleding" style="position:absolute;inset:0">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 45%,rgba(0,0,0,.75))"></div>
+<div style="position:relative;padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<span style="background:rgba(0,0,0,.5);color:#fff;font-size:13px;letter-spacing:1px;padding:6px 12px">Gevelbekleding in keramiek</span>
+<div style="color:#fff;font-weight:600;font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:-1px;max-width:640px">Keramische gevels die jaren mooi blijven</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn btn-white">Download de gevelbrochure</span><span class="btn btn-gw">Vraag stalen aan</span></div>
+</div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Zonder tekst</b><span>dezelfde foto in de vier ratio's</span></div>
+<div class="grid" style="grid-template-columns:2fr 1.5fr 1.15fr 0.95fr;align-items:end">
+<figure><div style="aspect-ratio:16/9;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt=""></div><figcaption>16:9</figcaption></figure>
+<figure><div style="aspect-ratio:4/3;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt=""></div><figcaption>4:3</figcaption></figure>
+<figure><div style="aspect-ratio:1/1;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt=""></div><figcaption>1:1</figcaption></figure>
+<figure><div style="aspect-ratio:4/5;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt=""></div><figcaption>4:5</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- 03 Rich Text -->
+<section class="mod" id="rich-text">
+<div class="mod-head">
+<div class="mod-title"><p class="label">03</p><h2>Rich Text <span class="badge b-ok">Bestaat</span></h2><p>De standaardmodule van HubSpot, voor statements, intro's en afsluitende oproepen.</p></div>
+<div class="opts">
+<div class="opt"><b>Lay-out</b><span class="chip">titel boven</span><span class="chip new">titel links, tekst rechts</span></div>
+<div class="opt"><b>Lijn</b><span class="chip new">verticale lijn aan/uit</span></div>
+<div class="opt"><b>Achtergrond</b><span class="chip">wit</span><span class="chip">lichtgrijs</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Titel links, tekst rechts</b><span>met lijn</span></div>
+<div class="frame pad split">
+<div class="a"><div style="color:#000;font-weight:600;font-size:22px;line-height:28px;max-width:240px">Gemaakt voor regen, wind en zon.</div></div>
+<div class="b"><p style="margin:0;color:#000;font-weight:600;font-size:clamp(20px,2vw,28px);line-height:1.3;letter-spacing:-0.4px">Een gevel krijgt het zwaar te verduren. Keramiek is duurzamer dan hout, Trespa en vezelcement, en lichter dan natuursteen.</p></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Titel boven</b><span>afsluitende oproep, lichtgrijze achtergrond</span></div>
+<div class="frame grey pad" style="display:flex;flex-direction:column;gap:16px">
+<p class="label">Klaar om te kiezen?</p>
+<div class="h2" style="max-width:640px">Vraag je stalen aan en beoordeel kleur en textuur op je werf.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn btn-black">Vraag stalen aan</span><span class="btn btn-line">Download de brochure</span></div>
+</div>
+</div>
+</section>
+
+<!-- 04 Featured List -->
+<section class="mod" id="featured-list">
+<div class="mod-head">
+<div class="mod-title"><p class="label">04</p><h2>Featured List <span class="badge b-ext">Uitbreiding</span></h2><p>De meest veelzijdige module: vier weergaven met dezelfde inhoud (titel, items, optioneel beeld).</p></div>
+<div class="opts">
+<div class="opt"><b>Weergave</b><span class="chip">lijst</span><span class="chip new">kerncijfers</span><span class="chip new">stappen</span><span class="chip">tekst naast beeld</span></div>
+<div class="opt"><b>Markering</b><span class="chip new">driehoek</span><span class="chip new">cirkel</span><span class="chip new">vierkant</span><span class="chip">geen</span></div>
+<div class="opt"><b>Beeld</b><span class="chip">links</span><span class="chip">rechts</span><span class="chip new">1–3 beelden</span></div>
+<div class="opt"><b>Gedrag</b><span class="chip new">tekst scrolt mee</span><span class="chip new">lijn aan/uit</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Lijst</b><span>de markering komt uit het logo</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
+<div class="frame pad"><p class="label" style="margin-bottom:8px">Driehoek</p><div class="item"><b><i class="mk tri"></i>UV-bestendig</b><span>Geen verkleuring door de zon.</span></div><div class="item"><b><i class="mk tri"></i>Vorstbestendig</b><span>Bestand tegen regen en vorst.</span></div></div>
+<div class="frame pad"><p class="label" style="margin-bottom:8px">Cirkel</p><div class="item"><b><i class="mk ci"></i>Korte levertermijn</b><span>We spelen snel in.</span></div><div class="item"><b><i class="mk ci"></i>Verzaagd op maat</b><span>Klaar voor de werf.</span></div></div>
+<div class="frame pad"><p class="label" style="margin-bottom:8px">Vierkant</p><div class="item"><b><i class="mk"></i>Grote keuze</b><span>Meerdere merken.</span></div><div class="item"><b><i class="mk"></i>Weinig onderhoud</b><span>Geen behandeling nodig.</span></div></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Kerncijfers</b></div>
+<div class="frame pad split">
+<div class="a"><p class="label">Waarom Covarte</p></div>
+<div class="b"><div class="fact"><span class="v">5, 6 en 12 mm</span><span class="l">Beschikbare diktes</span></div><div class="fact"><span class="v">Op maat</span><span class="l">Verzaagd in eigen werkplaats</span></div><div class="fact" style="border-bottom:1px solid #c4c4c4"><span class="v">Geen zaagwerk</span><span class="l">Op de werf</span></div></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Stappen</b></div>
+<div class="frame pad grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
+<div class="step"><span class="n">01</span><div class="h3">Vul het formulier in</div><p class="p">Vertel ons over je project.</p></div>
+<div class="step"><span class="n">02</span><div class="h3">Wij nemen contact op</div><p class="p">We kiezen samen de platen.</p></div>
+<div class="step"><span class="n">03</span><div class="h3">Beoordeel in het echt</div><p class="p">Je ontvangt de stalen.</p></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Tekst naast beeld</b><span>beeld links of rechts, tekst kan meescrollen naast 1–3 beelden</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+<div class="frame pad split" style="align-items:center">
+<div style="flex:1 1 160px;min-width:0;padding-right:20px"><div style="aspect-ratio:4/5;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_hoek.jpg" alt=""></div></div>
+<div style="flex:1 1 160px;min-width:0;padding-left:20px;border-left:1px solid #c4c4c4;display:flex;flex-direction:column;gap:10px"><p class="label">Beeld links</p><div class="h3" style="font-weight:600">Een gevel die niet verkleurt</div><div class="item" style="padding:8px 0"><b style="font-size:15px"><i class="mk tri"></i>UV-bestendig</b></div><div class="item" style="padding:8px 0"><b style="font-size:15px"><i class="mk tri"></i>Vorstbestendig</b></div></div>
+</div>
+<div class="frame pad split" style="align-items:center">
+<div style="flex:1 1 160px;min-width:0;padding-right:20px;border-right:1px solid #c4c4c4;display:flex;flex-direction:column;gap:10px"><p class="label">Beeld rechts</p><div class="h3" style="font-weight:600">Van staal naar gevel</div><p class="p" style="font-size:14px;line-height:22px">Tekst blijft staan terwijl de beelden voorbij scrollen.</p><span class="btn btn-black" style="align-self:flex-start;min-height:40px;font-size:14px">Vraag stalen aan</span></div>
+<div style="flex:1 1 160px;min-width:0;padding-left:20px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:16/10;overflow:hidden"><img class="img" src="assets/img/residentieel_hoek_tuin.jpg" alt=""></div><div style="aspect-ratio:16/10;overflow:hidden"><img class="img" src="assets/img/realisatie_hoogbouw.jpg" alt=""></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 05 Card Grid -->
+<section class="mod" id="card-grid">
+<div class="mod-head">
+<div class="mod-title"><p class="label">05</p><h2>Card Grid <span class="badge b-ok">Bestaat</span></h2><p>Kaarten met beeld, titel en ondertitel. Werkt met elk aantal kaarten: een onvolledige laatste rij lijnt links uit.</p></div>
+<div class="opts">
+<div class="opt"><b>Per rij</b><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">5</span><span class="chip">6</span></div>
+<div class="opt"><b>Ratio</b><span class="chip">2:3</span><span class="chip">4:3</span><span class="chip">1:1</span><span class="chip">16:9</span></div>
+<div class="opt"><b>Extra</b><span class="chip new">tags onder de kaarten</span><span class="chip">knop eronder</span></div>
+<div class="opt"><b>Mobiel</b><span class="chip">automatisch 2 per rij</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>5 per rij, ratio 2:3, met tags</b><span>materialen</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+<figure><div style="aspect-ratio:2/3;overflow:hidden;background:#efeee9"><img class="img" src="assets/img/1_Basic_Nieve_Natural.png" alt=""></div><figcaption>Basic Nieve Natural<br><span>Effen wit</span></figcaption></figure>
+<figure><div style="aspect-ratio:2/3;overflow:hidden"><img class="img" src="assets/img/3_Titan_Antracita.jpg" alt=""></div><figcaption>Titan Antracita<br><span>Betonlook</span></figcaption></figure>
+<figure><div style="aspect-ratio:2/3;overflow:hidden"><img class="img" src="assets/img/4_Bluestone_Negro.jpg" alt=""></div><figcaption>Bluestone Negro<br><span>Natuursteenlook</span></figcaption></figure>
+<figure><div style="aspect-ratio:2/3;overflow:hidden"><img class="img" src="assets/img/5_Marmi_Noir_Desir.jpg" alt=""></div><figcaption>Marmi Noir Désir<br><span>Marmerlook</span></figcaption></figure>
+<figure><div style="aspect-ratio:2/3;overflow:hidden"><img class="img" src="assets/img/6_Lava_Corten.jpg" alt=""></div><figcaption>Lava Corten<br><span>Cortenstaallook</span></figcaption></figure>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="label" style="margin-right:6px">Afwerkingen</span><span class="tag">Gepolijst</span><span class="tag">Glanzend</span><span class="tag">Gebouchardeerd</span><span class="tag">Full body</span></div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>2 per rij, ratio 4:3</b><span>bijvoorbeeld twee toepassingen</span></div>
+<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<figure><div style="aspect-ratio:4/3;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt=""></div><figcaption>Residentieel<br><span>Woningen en appartementen</span></figcaption></figure>
+<figure><div style="aspect-ratio:4/3;overflow:hidden"><img class="img" src="assets/img/realisatie_kantoor_glaskader.jpg" alt=""></div><figcaption>Kantoor<br><span>Bedrijfsgebouwen</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- 06 Gallery -->
+<section class="mod" id="gallery">
+<div class="mod-head">
+<div class="mod-title"><p class="label">06</p><h2>Image gallery met lightbox <span class="badge b-new">Nieuw</span></h2><p>Realisaties als gesloten blok. Klik op een beeld om het groot te bekijken, met vorige en volgende.</p></div>
+<div class="opts">
+<div class="opt"><b>Patroon</b><span class="chip new">mozaïek per 6 foto's</span><span class="chip new">gelijk raster</span></div>
+<div class="opt"><b>Lightbox</b><span class="chip new">alle foto's van de module</span><span class="chip new">bijschrift + teller</span></div>
+<div class="opt"><b>Mobiel</b><span class="chip new">2 kolommen</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Mozaïek</b><span>probeer: klik op een foto</span></div>
+<div class="gal">
+<button type="button" class="tile tall" data-lb aria-label="Hoogbouw"><img class="img" src="assets/img/realisatie_hoogbouw.jpg" alt="Woontoren met keramische gevel"></button>
+<button type="button" class="tile wide" data-lb aria-label="Residentieel, diepe raamnissen"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt="Residentiële gevel met raamnissen"></button>
+<button type="button" class="tile" data-lb aria-label="Kantoor, kaders rond glas"><img class="img" src="assets/img/realisatie_kantoor_glaskader.jpg" alt="Kantoor met keramische kaders"></button>
+<button type="button" class="tile" data-lb aria-label="Kantoor, donkere platen"><img class="img" src="assets/img/realisatie_kantoor_donker.jpg" alt="Kantoor met donkere platen"></button>
+<button type="button" class="tile" data-lb aria-label="Appartementen"><img class="img" src="assets/img/realisatie_appartementen.jpg" alt="Appartementsgebouw"></button>
+<button type="button" class="tile" data-lb aria-label="Residentieel, groot formaat"><img class="img" src="assets/img/residentieel_hoek_tuin.jpg" alt="Residentiële gevel met tuin"></button>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Gelijk raster</b><span>voor wie het eenvoudig wil</span></div>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:150px">
+<button type="button" class="tile" data-lb aria-label="Residentieel"><img class="img" src="assets/img/realisatie_residentieel_hoek.jpg" alt="Residentiële gevel"></button>
+<button type="button" class="tile" data-lb aria-label="Kantoor"><img class="img" src="assets/img/realisatie_kantoor_glaskader.jpg" alt="Kantoor"></button>
+<button type="button" class="tile" data-lb aria-label="Hoogbouw"><img class="img" src="assets/img/realisatie_hoogbouw.jpg" alt="Woontoren"></button>
+</div>
+</div>
+</section>
+
+<!-- 07 Video -->
+<section class="mod" id="video">
+<div class="mod-head">
+<div class="mod-title"><p class="label">07</p><h2>Video <span class="badge b-ok">Bestaat</span></h2><p>Eigen videobestand of YouTube/Vimeo, met een coverbeeld. Vaak naast een Featured List.</p></div>
+<div class="opts">
+<div class="opt"><b>Bron</b><span class="chip">bestand</span><span class="chip">YouTube</span><span class="chip">Vimeo</span></div>
+<div class="opt"><b>Ratio</b><span class="chip">16:9</span><span class="chip">16:10</span></div>
+<div class="opt"><b>Cover</b><span class="chip">eigen coverbeeld</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Werkplaats</b><span>bestand, 16:10</span></div>
+<div style="max-width:720px;aspect-ratio:16/10;background:#000"><video controls preload="none" playsinline poster="assets/img/poster_zaagmachine.jpg" style="display:block;width:100%;height:100%;object-fit:cover"><source src="assets/img/covarte_werkplaats.mp4" type="video/mp4"></video></div>
+</div>
+</section>
+
+<!-- 08 Button Group -->
+<section class="mod" id="button-group">
+<div class="mod-head">
+<div class="mod-title"><p class="label">08</p><h2>Button Group <span class="badge b-ok">Bestaat</span></h2><p>Eén of twee knoppen. Werkt los of in een andere module (hero, Rich Text, Featured List).</p></div>
+<div class="opts">
+<div class="opt"><b>Aantal</b><span class="chip">1</span><span class="chip">2</span></div>
+<div class="opt"><b>Stijl</b><span class="chip">primair</span><span class="chip">secundair (lijn)</span><span class="chip">op foto</span></div>
+<div class="opt"><b>Primair</b><span class="chip">zwart</span><span class="chip new">navy</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Op een lichte achtergrond</b></div>
+<div class="frame pad" style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn btn-black">Primair, zwart</span><span class="btn btn-navy">Primair, navy</span><span class="btn btn-line">Secundair</span></div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Op een foto</b></div>
+<div class="frame" style="height:120px"><img class="img" src="assets/img/realisatie_kantoor_donker.jpg" alt="" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:rgba(0,0,0,.6)"></div><div style="position:relative;display:flex;gap:12px;flex-wrap:wrap;padding:36px 28px"><span class="btn btn-white">Primair, wit</span><span class="btn btn-gw">Secundair, wit</span></div></div>
+</div>
+</section>
+
+<!-- 09 Form -->
+<section class="mod" id="form">
+<div class="mod-head">
+<div class="mod-title"><p class="label">09</p><h2>Form <span class="badge b-ext">Uitbreiding</span></h2><p>Het HubSpot-formulier, in een witte kaart. Naast de tekst, met optioneel een aanspreekpunt. Na verzenden een bedankscherm.</p></div>
+<div class="opts">
+<div class="opt"><b>Formulier</b><span class="chip">elk HubSpot-formulier</span><span class="chip">velden in groepen</span></div>
+<div class="opt"><b>Ernaast</b><span class="chip">tekst</span><span class="chip new">aanspreekpunt</span><span class="chip">beeld</span></div>
+<div class="opt"><b>Gedrag</b><span class="chip new">formulier scrolt mee</span></div>
+<div class="opt"><b>Na verzenden</b><span class="chip">bedankscherm</span><span class="chip">doorsturen</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Tekst en aanspreekpunt naast het formulier</b></div>
+<div class="frame grey pad split">
+<div class="a" style="display:flex;flex-direction:column;gap:16px">
+<div class="h2" style="font-size:28px">Download de gevelbrochure</div>
+<p class="p">Je ontvangt de brochure meteen in je mailbox.</p>
+<div class="contact" style="background:#fff"><div class="avatar"></div><div style="display:flex;flex-direction:column;font-size:14px;line-height:20px"><span>Liever meteen overleggen?</span><span style="color:#000;font-size:16px">[Naam contactpersoon]</span><span>Contactpersoon gevelprojecten</span></div></div>
+</div>
+<form class="b" style="background:#fff;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 16px;align-content:start" onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.hidden=false">
+<label class="field"><span>Voornaam <span class="req">*</span></span><input type="text" required></label>
+<label class="field"><span>Achternaam <span class="req">*</span></span><input type="text" required></label>
+<label class="field" style="grid-column:1/-1"><span>E-mailadres <span class="req">*</span></span><input type="email" required></label>
+<button type="submit" class="btn btn-black" style="grid-column:1/-1">Stuur mij de brochure</button>
+</form>
+<div class="b" hidden style="background:#fff;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start"><div class="h3" style="font-weight:600">Bedankt, de brochure is onderweg</div><p class="p">Zo ziet het bedankscherm eruit.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 10 Footer -->
+<section class="mod" id="footer">
+<div class="mod-head">
+<div class="mod-title"><p class="label">10</p><h2>Footer <span class="badge b-ok">Bestaat</span></h2><p>Logo en contactgegevens, op een lichtgrijze achtergrond.</p></div>
+<div class="opts">
+<div class="opt"><b>Inhoud</b><span class="chip">logo</span><span class="chip">adres</span><span class="chip">telefoon</span><span class="chip">e-mail</span><span class="chip">links</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="frame" style="background:#ededed;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:28px">
+<img src="assets/img/Logo_Covarte_Grey_RGB.png" alt="Covarte" style="height:18px;width:auto">
+<span style="font-size:14px">Samenwerkingsstraat 30, 2845 Niel · +32 3 432 01 00 · info@covarte.be</span>
+</div>
+</div>
+</section>
+
+<p class="note" style="margin-top:24px">De sectie-instellingen van het thema bepalen de achtergrond (wit, lichtgrijs, navy), de verticale lijn tussen kolommen en de kolom die meescrollt. Zo werken ze bij elke combinatie van modules.</p>
+</main>
+</div>
+
+<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Foto groot bekeken">
+<div style="width:100%;max-width:1100px;display:flex;justify-content:flex-end"><button type="button" class="lbbtn" data-x aria-label="Sluiten">✕</button></div>
+<img id="lb-img" src="" alt="">
+<div style="width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:15px"><button type="button" class="lbbtn" data-p aria-label="Vorige">←</button><span id="lb-cap"></span><button type="button" class="lbbtn" data-n aria-label="Volgende">→</button></div>
+</div>
+
+<script>
+(function () {
+  var lb = document.querySelector('.lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
+  var set = [], cur = 0;
+  function show(i) { cur = (i + set.length) % set.length; var t = set[cur], im = t.querySelector('img'); img.src = im.getAttribute('src'); img.alt = im.alt; cap.textContent = t.getAttribute('aria-label') + ' · ' + (cur + 1) + ' / ' + set.length; lb.hidden = false; }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-lb]');
+    if (t) { var group = t.parentElement; set = Array.prototype.slice.call(group.querySelectorAll('[data-lb]')); show(set.indexOf(t)); return; }
+    if (lb.hidden) return;
+    if (e.target.closest('[data-p]')) show(cur - 1);
+    else if (e.target.closest('[data-n]')) show(cur + 1);
+    else if (e.target.closest('[data-x]') || e.target === lb) lb.hidden = true;
+  });
+  document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+})();
+</script>
+</body>
+</html>

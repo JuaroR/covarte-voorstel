@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600&display=swap">
+<title>Covarte – Keramische gevelbekleding</title>
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#545454}
+.wrap{max-width:1440px;margin:0 auto;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px);box-sizing:border-box}
+.img{display:block;width:100%;height:100%;object-fit:cover}
+.label{font-weight:300;font-size:13px;line-height:22px;letter-spacing:3px;text-transform:uppercase;margin:0;color:#545454}
+.h2{margin:0;color:#000000;font-weight:600;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-1px}
+.lead{margin:0;font-size:20px;line-height:32px;color:#3a3a3a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 28px;font-weight:600;font-size:16px;letter-spacing:0.5px;text-decoration:none;box-sizing:border-box;border:1px solid transparent;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn-black{background:#1f1f1f;color:#ffffff}.btn-black:hover{background:#000000;color:#ffffff}
+.btn-white{background:#ffffff;color:#000000}.btn-white:hover{background:#ededed;color:#000000}
+.btn-ghost-white{border-color:rgba(255,255,255,0.65);color:#ffffff}.btn-ghost-white:hover{background:rgba(255,255,255,0.12);color:#ffffff}
+.btn-line{border-color:#1f1f1f;color:#000000}.btn-line:hover{background:#ededed;color:#000000}
+.link{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:0.5px;color:#000000;text-decoration:none}
+.nav{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.nav .navlink{color:#ffffff;text-decoration:none;font-size:15px;letter-spacing:0.5px;padding:12px 0}
+.nav .navlink:hover{color:#dcdcdc}
+.nav .btn{min-height:44px;padding:0 22px;font-size:15px}
+.chip{display:inline-block;background:rgba(0,0,0,0.5);color:#ffffff;font-size:14px;letter-spacing:1px;padding:8px 14px}
+.split{display:flex;flex-wrap:wrap}
+.col-a{flex:1 1 400px;min-width:0;box-sizing:border-box;padding-right:clamp(24px,4vw,64px);border-right:1px solid #c4c4c4}
+.col-b{flex:2 1 560px;min-width:0;box-sizing:border-box;padding-left:clamp(24px,4vw,64px)}
+.item{display:flex;flex-direction:column;gap:4px;padding:20px 0;border-bottom:1px solid #c4c4c4}
+.item b{display:flex;gap:14px;align-items:center;color:#000000;font-weight:400;font-size:20px;line-height:28px}
+.item > span{padding-left:26px;font-size:16px;line-height:26px;color:#3a3a3a}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;grid-auto-flow:dense;gap:8px}
+.gal .tall{grid-row:span 2}
+.gal .wide{grid-column:span 2}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.gal .wide{grid-column:span 2}}
+.sq{flex:0 0 11px;height:10px;background:#000000;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sq.ci{clip-path:none;border-radius:50%;flex-basis:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px;color:#3a3a3a}
+.field input,.field select{font:inherit;font-size:16px;color:#000000;border:1px solid #c4c4c4;background:#ffffff;min-height:48px;padding:0 14px;box-sizing:border-box;border-radius:0}
+.field input:hover,.field select:hover{border-color:#878787}
+.req{color:#943f2e}
+.tile{position:relative;overflow:hidden;background:#dcdcdc;display:block}
+.contact{display:flex;gap:18px;align-items:flex-start;background:#ffffff;padding:20px 24px;max-width:460px;box-sizing:border-box}
+.avatar{flex:0 0 64px;height:64px;border-radius:50%;background:#c4c4c4}
+.clink{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:#000000;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.tile .zoom{position:absolute;right:16px;bottom:16px;width:40px;height:40px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center}
+
+.menubtn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid currentColor;background:transparent;cursor:pointer;padding:0}
+.mpanel{position:absolute;left:0;right:0;top:100%;z-index:30;background:#ffffff;padding:8px clamp(16px,4vw,56px) 24px;display:flex;flex-direction:column;box-shadow:0 16px 32px -16px rgba(0,0,0,0.3)}
+.mpanel .ml{color:#000000;text-decoration:none;font-size:20px;line-height:28px;padding:14px 0;border-bottom:1px solid #ededed}
+.mpanel .btn{margin-top:20px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;box-sizing:border-box}
+.lb img{display:block;max-width:min(1200px,100%);max-height:calc(100vh - 180px);object-fit:contain}
+.lbbtn{width:48px;height:48px;border:1px solid rgba(255,255,255,0.6);background:transparent;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lbbtn:hover{background:rgba(255,255,255,0.14)}
+.ok{background:#ffffff;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+@media (max-width:900px){
+.nav .navlink,.nav .navcta{display:none}
+.menubtn{display:inline-flex}
+.split{row-gap:40px}
+.split > div{padding-left:0!important;padding-right:0!important;border-left:0!important;border-right:0!important;flex-basis:100%!important}
+.split > .col-b{flex-basis:100%!important}
+[style*="position: sticky"]{position:static!important}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.hero{min-height:700px!important}
+}
+
+/* Effecten */
+html{scroll-behavior:smooth}
+.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn svg{transition:transform .25s ease}
+.btn:hover svg{transform:translateX(3px)}
+.nav .navlink{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 calc(100% - 8px);transition:background-size .3s ease,color .2s ease}
+.nav .navlink:hover{background-size:100% 1px}
+.cards figure > div img,.tile img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cards figure:hover > div img,.tile:hover img,.tile:focus-visible img{transform:scale(1.04)}
+.tile .zoom{transition:transform .25s ease}
+.tile:hover .zoom{transform:scale(1.1)}
+.clink{transition:color .2s ease}
+.hero > img{animation:fx-kb 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero > .wrap:last-of-type{animation:fx-up .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.lb{animation:fx-fade .25s ease both}
+.lb img{animation:fx-zoom .35s cubic-bezier(.2,.7,.2,1) both}
+.mpanel{animation:fx-drop .25s ease both}
+.ok{animation:fx-up .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fx-kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes fx-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fx-fade{from{opacity:0}to{opacity:1}}
+@keyframes fx-zoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes fx-drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes fx-reveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+section:not(.hero):not(#s-form) > .wrap{animation:fx-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Zwevende, sticky navigatie */
+.navwrap{position:sticky;top:0;z-index:40;height:0}
+section[id]{scroll-margin-top:104px}
+.navbox{position:relative;background:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding:0 12px 0 24px;box-shadow:0 12px 32px -16px rgba(0,28,46,0.28)}
+.navbox .nav .navlink{color:#000000}
+.navbox .nav .navlink:hover{color:#545454}
+.navbox .menubtn{color:#000000}
+.navbox .mpanel{padding-left:24px;padding-right:24px}
+@media (max-width:900px){.navwrap{position:sticky!important}.navbox{min-height:64px;padding:0 8px 0 16px}}
+
+/* Navigatie: pas een zwevende box na het scrollen */
+.navbox{transition:background-color .35s ease,box-shadow .35s ease,padding .35s ease}
+.navbox.top{background:transparent;box-shadow:none}
+.navbox .logo-g{display:block}
+.navbox .logo-w{display:none}
+.navbox.onphoto.top .logo-w{display:block}
+.navbox.onphoto.top .logo-g{display:none}
+.navbox.onphoto.top .nav .navlink,.navbox.onphoto.top .menubtn{color:#ffffff}
+.navbox.onphoto.top .nav .navlink:hover{color:#dcdcdc}
+.navbox.onphoto.top .navcta{background:#ffffff;color:#000000}
+.navbox.onphoto.top .navcta:hover{background:#ededed;color:#000000}
+.navbox.scrolled{animation:fx-drop .35s ease both}
+
+/* Hero past precies in het scherm (bv. 14 inch laptop) */
+.hero{min-height:0!important;height:100vh;height:100svh;max-height:1000px}
+.hero > .wrap:last-of-type{padding-top:120px!important;padding-bottom:40px!important;gap:32px!important}
+.hero h1{font-size:clamp(44px,min(6.2vw,10.5vh),104px)!important;line-height:1.1!important}
+@media (max-width:900px){.hero{height:auto;min-height:min(100svh,720px)!important;max-height:none}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Jost', 'Futura', sans-serif; color: #545454; background: #ffffff;">
+
+<!-- Navigation: zwevende box, blijft bovenaan staan -->
+<div class="navwrap">
+<div class="wrap" style="padding-top: 16px;">
+<header class="navbox onphoto top">
+<a href="#" aria-label="Covarte, naar boven" style="display: inline-flex; align-items: center; min-height: 44px;"><img class="logo-g" src="assets/img/Logo_Covarte_Grey_RGB.png" alt="Covarte" style="height: 22px; width: auto;"><img class="logo-w" src="assets/img/Logo_Covarte_White_RGB.png" alt="Covarte" style="height: 22px; width: auto;"></a>
+<nav class="nav" aria-label="Hoofdmenu">
+<a class="navlink" href="#g-voordelen">Voordelen</a>
+<a class="navlink" href="#g-materiaal">Materiaal</a>
+<a class="navlink" href="#g-realisaties">Realisaties</a>
+<a class="navlink" href="stalen.html">Stalen aanvragen</a>
+<a class="btn btn-black navcta" href="#g-brochure">Download brochure</a>
+</nav>
+<button type="button" class="menubtn" aria-label="Menu" aria-expanded="false" data-on="toggleMenu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></button>
+<nav data-if="menuOpen" hidden="" class="mpanel" aria-label="Menu mobiel"><a class="ml" href="#g-voordelen" data-on="closeMenu">Voordelen</a><a class="ml" href="#g-materiaal" data-on="closeMenu">Materiaal</a><a class="ml" href="#g-realisaties" data-on="closeMenu">Realisaties</a><a class="ml" href="stalen.html">Stalen aanvragen</a><a class="btn btn-black" href="#g-brochure" data-on="closeMenu">Download brochure</a></nav>
+</header>
+</div>
+</div>
+
+<!-- Custom Image (hero) -->
+<section class="hero" style="position: relative; overflow: hidden; min-height: 820px; background: #545454; display: flex; flex-direction: column;">
+<img class="img" src="assets/img/hero_appartementsgebouw.jpg" alt="Appartementsgebouw met keramische gevelbekleding" style="position: absolute; inset: 0;">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.32) 40%, rgba(0,0,0,0.32) 58%, rgba(0,0,0,0.8) 100%);"></div>
+<div class="wrap" style="position: relative; width: 100%; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; padding-top: 136px; padding-bottom: 48px; gap: 64px;">
+<div style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start;">
+<span class="chip">Gevelbekleding in keramiek</span>
+<h1 style="margin: 0; max-width: 1000px; color: #ffffff; font-weight: 600; font-size: clamp(52px, 7vw, 104px); line-height: 0.98; letter-spacing: -1.5px;">Keramische gevels die jaren mooi blijven</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px;">
+<ul style="margin: 0; padding: 0; list-style: none; color: #ffffff; font-size: 20px; line-height: 30px;">
+<li>UV-bestendig en kleurvast</li><li>Vorst- en weerbestendig</li><li>Op maat verzaagd</li><li>Diktes van 5, 6 en 12 mm</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<a class="btn btn-white" href="#g-brochure">Download de gevelbrochure <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg></a>
+<a class="btn btn-ghost-white" href="stalen.html">Vraag stalen aan</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Rich Text: statement -->
+<section style="padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
+<div class="wrap split">
+<div class="col-a" style="padding-bottom: 8px;">
+<h2 style="margin: 0; color: #000000; font-weight: 600; font-size: 28px; line-height: 34px; letter-spacing: -0.25px; max-width: 320px;">Gemaakt voor regen, wind en zon.</h2>
+</div>
+<div class="col-b" style="display: flex; flex-direction: column; gap: 32px;">
+<p style="margin: 0; color: #000000; font-weight: 600; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.25; letter-spacing: -0.5px; max-width: 880px;">Een gevel krijgt het zwaar te verduren. Keramiek is duurzamer dan hout, Trespa en vezelcement, en lichter dan natuursteen.</p>
+<p class="lead" style="max-width: 640px;">Wij zagen elke plaat op maat, zodat je ze zonder zaagwerk op de werf plaatst.</p>
+</div>
+</div>
+</section>
+
+<!-- Custom Image + Featured List: voordelen -->
+<section id="g-voordelen" style="background: #f3f3f4; padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
+<div class="wrap split">
+<div style="flex: 2 1 560px; min-width: 0; padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box;">
+<div style="display: flex; flex-direction: column; gap: 16px;"><div style="aspect-ratio: 4 / 5; overflow: hidden; background: #dcdcdc;"><img class="img" src="assets/img/realisatie_residentieel_hoek.jpg" alt="Residentiële gevel met lichte keramische platen"></div><div style="aspect-ratio: 16 / 10; overflow: hidden; background: #dcdcdc;"><img class="img" src="assets/img/residentieel_hoek_tuin.jpg" alt="Residentiële gevel met lichte keramische platen in groot formaat"></div></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid #c4c4c4; box-sizing: border-box;">
+<div style="position: sticky; top: 112px; display: flex; flex-direction: column; gap: 40px;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<p class="label">Waarom keramiek</p>
+<h2 class="h2">Een gevel die niet verkleurt</h2>
+</div>
+<div style="border-top: 1px solid #c4c4c4;">
+<div class="item"><b><span aria-hidden="true" class="sq"></span>UV-bestendig en kleurvast</b><span>Geen verkleuring door de zon.</span></div>
+<div class="item"><b><span aria-hidden="true" class="sq"></span>Vorst- en weerbestendig</b><span>Bestand tegen regen, wind en vorst.</span></div>
+<div class="item"><b><span aria-hidden="true" class="sq"></span>Zeer lage waterabsorptie</b><span>Een niet-poreus oppervlak.</span></div>
+<div class="item"><b><span aria-hidden="true" class="sq"></span>Weinig onderhoud</b><span>Geen schilderwerk of behandeling nodig.</span></div>
+<div class="item"><b><span aria-hidden="true" class="sq"></span>Grote formaten, weinig voegen</b><span>Een rustig, architecturaal gevelbeeld.</span></div>
+<div class="item"><b><span aria-hidden="true" class="sq"></span>Bestand tegen slijtage</b><span>Tegen vlekken, krassen en dagelijks gebruik.</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Card Grid: materialen -->
+<section id="g-materiaal" style="padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<p class="label">Materiaalkeuze</p>
+<h2 class="h2">Kies je gevel, kies je materiaal</h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 28px;">Een greep uit het gamma, in diktes van 5, 6 en 12 mm.</p>
+</div>
+<div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px;">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><div style="aspect-ratio: 2 / 3; overflow: hidden; background: #efeee9;"><img class="img" src="assets/img/1_Basic_Nieve_Natural.png" alt="Staal Basic Nieve Natural"></div><figcaption style="color: #000000; font-size: 16px; line-height: 24px;">Basic Nieve Natural<br><span style="color: #6b6b6b; font-size: 14px;">Effen wit</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><div style="aspect-ratio: 2 / 3; overflow: hidden; background: #5a5c5e;"><img class="img" src="assets/img/3_Titan_Antracita.jpg" alt="Staal Titan Antracita"></div><figcaption style="color: #000000; font-size: 16px; line-height: 24px;">Titan Antracita<br><span style="color: #6b6b6b; font-size: 14px;">Betonlook, antraciet</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><div style="aspect-ratio: 2 / 3; overflow: hidden; background: #2c2d2f;"><img class="img" src="assets/img/4_Bluestone_Negro.jpg" alt="Staal Bluestone Negro"></div><figcaption style="color: #000000; font-size: 16px; line-height: 24px;">Bluestone Negro<br><span style="color: #6b6b6b; font-size: 14px;">Natuursteenlook</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><div style="aspect-ratio: 2 / 3; overflow: hidden; background: #1a1a1a;"><img class="img" src="assets/img/5_Marmi_Noir_Desir.jpg" alt="Staal Marmi Noir Désir"></div><figcaption style="color: #000000; font-size: 16px; line-height: 24px;">Marmi Noir Désir<br><span style="color: #6b6b6b; font-size: 14px;">Marmerlook</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><div style="aspect-ratio: 2 / 3; overflow: hidden; background: #7d4a2e;"><img class="img" src="assets/img/6_Lava_Corten.jpg" alt="Staal Lava Corten"></div><figcaption style="color: #000000; font-size: 16px; line-height: 24px;">Lava Corten<br><span style="color: #6b6b6b; font-size: 14px;">Cortenstaallook</span></figcaption></figure>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; border-top: 1px solid #c4c4c4; padding-top: 28px;">
+<p style="margin: 0; flex: 1 1 320px; font-size: 17px; line-height: 28px; color: #3a3a3a;">Kleur en textuur beoordeel je het best in het echt.</p>
+<a class="btn btn-black" href="stalen.html">Vraag gratis stalen aan</a>
+</div>
+</div>
+</section>
+
+<!-- Image gallery met lightbox (nieuw) -->
+<section id="g-realisaties" style="background: #f3f3f4; padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<p class="label">Realisaties</p>
+<h2 class="h2">Van woning tot hoogbouw</h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 28px;">Klik op een beeld om het groot te bekijken.</p>
+</div>
+<div class="gal">
+<button type="button" class="tile tall" aria-label="Hoogbouw, groot bekijken" data-on="open0" style="border: 0; padding: 0; cursor: pointer; width: 100%; height: 100%;"><img class="img" src="assets/img/realisatie_hoogbouw.jpg" alt="Woontoren met keramische gevelbekleding over de volle hoogte"><span class="zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></span></button>
+<button type="button" class="tile wide" aria-label="Residentieel met raamnissen, groot bekijken" data-on="open1" style="border: 0; padding: 0; cursor: pointer; width: 100%; height: 100%;"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt="Residentiële gevel in grijze keramiek met diepe raamnissen"></button>
+<button type="button" class="tile" aria-label="Kantoor met glaskaders, groot bekijken" data-on="open2" style="border: 0; padding: 0; cursor: pointer; width: 100%; height: 100%;"><img class="img" src="assets/img/realisatie_kantoor_glaskader.jpg" alt="Kantoorgebouw met keramische kaders rond glaspartijen"></button>
+<button type="button" class="tile" aria-label="Kantoor met donkere platen, groot bekijken" data-on="open3" style="border: 0; padding: 0; cursor: pointer; width: 100%; height: 100%;"><img class="img" src="assets/img/realisatie_kantoor_donker.jpg" alt="Kantoorgebouw met donkere keramische gevelplaten"></button>
+<button type="button" class="tile" aria-label="Appartementen, groot bekijken" data-on="open4" style="border: 0; padding: 0; cursor: pointer; width: 100%; height: 100%;"><img class="img" src="assets/img/realisatie_appartementen.jpg" alt="Appartementsgebouw met lichte keramische gevel"></button>
+<button type="button" class="tile" aria-label="Residentieel met tuin, groot bekijken" data-on="open5" style="border: 0; padding: 0; cursor: pointer; width: 100%; height: 100%;"><img class="img" src="assets/img/residentieel_hoek_tuin.jpg" alt="Residentiële gevel met lichte keramische platen in groot formaat"></button>
+</div>
+</div>
+</section>
+
+<!-- Video + Featured List: werkplaats -->
+<section style="padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
+<div class="wrap split" style="align-items: center;">
+<div style="flex: 2 1 560px; min-width: 0; padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box;">
+<div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #dcdcdc;">
+<video controls="" preload="none" playsinline="" poster="assets/img/poster_zaagmachine.jpg" aria-label="Video: keramische platen worden op maat gezaagd in de werkplaats" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #000000;"><source src="assets/img/covarte_werkplaats.mp4" type="video/mp4"></video>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid #c4c4c4; display: flex; flex-direction: column; gap: 40px; box-sizing: border-box;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<p class="label">Waarom Covarte</p>
+<h2 class="h2">Klaar om te plaatsen</h2>
+</div>
+<div style="border-top: 1px solid #c4c4c4;">
+<div class="item"><b><span aria-hidden="true" class="sq ci"></span>Korte levertermijn</b><span>We spelen snel in op je vraag.</span></div>
+<div class="item"><b><span aria-hidden="true" class="sq ci"></span>Verzaagd op maat</b><span>Ankergaten voorgeboord voor mechanische bevestiging.</span></div>
+<div class="item"><b><span aria-hidden="true" class="sq ci"></span>Grote keuze</b><span>Kleuren, texturen en afwerkingen van meerdere merken.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Custom Image + Featured List + Form: brochure -->
+<section id="g-brochure" style="background: #f3f3f4; padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
+<div class="wrap split">
+<div class="col-a" style="display: flex; flex-direction: column; gap: 32px;">
+<p class="label">Gratis gevelbrochure</p>
+<h2 class="h2">De keramische gevel, in één brochure</h2>
+<p class="lead" style="max-width: 440px;">Om rustig door te nemen met je architect of bouwheer. Je ontvangt de brochure meteen in je mailbox.</p>
+<div style="position: relative; height: 300px; max-width: 380px;">
+<img src="assets/img/brochure_binnenpagina.jpg" alt="" style="position: absolute; left: 120px; top: 24px; width: 180px; box-shadow: 0 16px 40px -16px rgba(0,0,0,0.35);">
+<img src="assets/img/brochure_cover.jpg" alt="Cover van de Covarte gevelbrochure" style="position: absolute; left: 0; top: 0; width: 190px; box-shadow: 0 20px 48px -16px rgba(0,0,0,0.4);">
+</div>
+<div class="contact">
+<div class="avatar" aria-hidden="true"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+<span style="font-size: 14px; line-height: 20px;">Liever meteen overleggen?</span>
+<span style="color: #000000; font-size: 18px; line-height: 26px;">[Naam contactpersoon]</span>
+<span style="font-size: 14px; line-height: 22px;">Contactpersoon gevelprojecten</span>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 6px;">
+<a class="clink" href="tel:+3234320100"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>[telefoonnummer]</a>
+<a class="clink" href="mailto:info@covarte.be"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg>[e-mailadres]</a>
+</div>
+</div>
+</div>
+</div>
+<div class="col-b"><div style="position: sticky; top: 112px;">
+<form data-if="brochureForm" data-on="sendBrochure" style="background: #ffffff; padding: clamp(24px, 3vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px 24px;">
+<label class="field"><span class="lbl">Voornaam <span class="req" aria-hidden="true">*</span></span><input type="text" name="voornaam" autocomplete="given-name" required=""></label>
+<label class="field"><span class="lbl">Achternaam <span class="req" aria-hidden="true">*</span></span><input type="text" name="achternaam" autocomplete="family-name" required=""></label>
+<label class="field">Bedrijf<input type="text" name="bedrijf" autocomplete="organization"></label>
+<label class="field">Ik ben<select name="rol"><option value="">Maak een keuze</option><option>Architect</option><option>Aannemer</option><option>Gevelplaatser</option><option>Bouwheer</option><option>Andere</option></select></label>
+<label class="field" style="grid-column: 1 / -1;"><span class="lbl">E-mailadres <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required=""></label>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 16px; padding-top: 4px;">
+<button type="submit" class="btn btn-black" style="width: 100%;">Stuur mij de brochure</button>
+<p style="margin: 0; font-size: 13px; line-height: 20px;">We gebruiken je gegevens om je de brochure te sturen. Meer in ons <a href="#">privacybeleid</a>.</p>
+</div>
+</form>
+<div data-if="brochureSent" hidden="" class="ok" role="status"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg><h3 style="margin: 0; color: #000000; font-weight: 600; font-size: 32px; line-height: 38px; letter-spacing: -0.5px;">Bedankt, de brochure is onderweg</h3><p style="margin: 0; font-size: 17px; line-height: 28px; color: #3a3a3a;">Je ontvangt de gevelbrochure binnen enkele minuten in je mailbox. Wil je kleur en textuur ook in het echt zien?</p><a class="btn btn-black" href="stalen.html">Vraag gratis stalen aan</a></div>
+</div></div>
+</div>
+</section>
+
+<!-- Footer (licht) -->
+<footer style="background: #ededed; color: #545454;">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; font-size: 14px; line-height: 22px;">
+<img src="assets/img/Logo_Covarte_Grey_RGB.png" alt="Covarte" style="display: block; height: 18px; width: auto;">
+<span>Samenwerkingsstraat 30, 2845 Niel · +32 3 432 01 00 · <a href="#">info@covarte.be</a></span>
+</div>
+</footer>
+
+<div data-if="lbOpen" hidden="" class="lb" role="dialog" aria-modal="true" aria-label="Realisatie groot bekeken" data-on="closeLb"><div style="width: 100%; max-width: 1200px; display: flex; justify-content: flex-end;"><button type="button" class="lbbtn" aria-label="Sluiten" data-on="closeLb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><img id="lb-img" src="" alt="" data-on="stop"><div style="width: 100%; max-width: 1200px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #ffffff;"><button type="button" class="lbbtn" aria-label="Vorige foto" data-on="prev"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><span id="lb-cap" style="font-size: 15px; line-height: 22px; text-align: center;"></span><button type="button" class="lbbtn" aria-label="Volgende foto" data-on="next"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></div>
+</div>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // Navigatie: pas een zwevende box na het scrollen
+  var nav = $('.navbox');
+  function onScroll() { if (!nav) return; var sc = window.scrollY > 120; nav.classList.toggle('scrolled', sc); nav.classList.toggle('top', !sc); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Mobiel menu
+  var panel = $('[data-if="menuOpen"]'), mbtn = $('[data-on="toggleMenu"]');
+  function setMenu(open) { if (!panel) return; panel.hidden = !open; if (mbtn) mbtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  // Lightbox
+  var tiles = $$('[data-on^="open"]');
+  var photos = tiles.map(function (t) { var i = $('img', t); return { src: i.getAttribute('src'), alt: i.getAttribute('alt'), caption: (t.getAttribute('aria-label') || '').replace(/, groot bekijken$/, '') }; });
+  var lb = $('[data-if="lbOpen"]'), lbImg = $('#lb-img'), lbCap = $('#lb-cap'), cur = 0;
+  function show(i) { if (!lb || !photos.length) return; cur = (i + photos.length) % photos.length; var p = photos[cur]; lbImg.src = p.src; lbImg.alt = p.alt; lbCap.textContent = p.caption + ' · ' + (cur + 1) + ' / ' + photos.length; lb.hidden = false; }
+  function closeLb() { if (lb) lb.hidden = true; }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-on]'); if (!t) return;
+    var a = t.getAttribute('data-on');
+    if (a === 'toggleMenu') setMenu(panel && panel.hidden);
+    else if (a === 'closeMenu') setMenu(false);
+    else if (/^open\d+$/.test(a)) show(parseInt(a.slice(4), 10));
+    else if (a === 'closeLb') closeLb();
+    else if (a === 'prev') show(cur - 1);
+    else if (a === 'next') show(cur + 1);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lb || lb.hidden) return;
+    if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  // Formulieren: bedankscherm (er wordt niets verstuurd)
+  $$('form[data-on]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = { sendBrochure: 'brochureSent', sendSamples: 'formSent' }[f.getAttribute('data-on')];
+      var box = $('[data-if="' + ok + '"]');
+      f.hidden = true;
+      if (box) { box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

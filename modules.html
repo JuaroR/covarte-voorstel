@@ -120,7 +120,7 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <section class="intro">
 <p class="label">Covarte · HubSpot-thema</p>
 <h1>Modules en opties</h1>
-<p class="lead">De landingspagina's zijn opgebouwd uit elf modules. Negen bestaan al uit het thema van Energetica Natura, twee zijn nieuw: de Hero en de Image gallery. Per module zie je wat je in HubSpot kunt instellen en hoe dat eruitziet. Dezelfde modules worden later in de stijl van Coeck gezet.</p>
+<p class="lead">De landingspagina's zijn opgebouwd uit elf modules. Overal waar een module items heeft (kerncijfers, kaarten, foto's, lijstpunten), voeg je er zoveel toe als nodig. Negen bestaan al uit het thema van Energetica Natura, twee zijn nieuw: de Hero en de Image gallery. Per module zie je wat je in HubSpot kunt instellen en hoe dat eruitziet. Dezelfde modules worden later in de stijl van Coeck gezet.</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px">
 <span><span class="badge b-ok">Bestaat</span> &nbsp;klaar voor gebruik</span>
 <span><span class="badge b-ext">Uitbreiding</span> &nbsp;bestaande module met nieuwe opties</span>
@@ -216,14 +216,23 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </div>
 <div class="ex">
-<div class="ex-label"><b>Type: Full background</b><span>foto over de volle breedte, overlay donker, schermvullend · pagina Gevelbekleding</span></div>
-<div class="frame" style="height:420px;display:flex;flex-direction:column;justify-content:flex-end">
+<div class="ex-label"><b>Type: Full background</b><span>foto over de volle breedte, overlay donker, schermvullend, met navigatie erover · zoals op pagina Gevelbekleding</span></div>
+<div class="frame" style="height:560px;display:flex;flex-direction:column">
 <img class="img" src="assets/img/hero_appartementsgebouw.jpg" alt="Appartementsgebouw met keramische gevelbekleding" style="position:absolute;inset:0">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 45%,rgba(0,0,0,.75))"></div>
-<div style="position:relative;padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.32) 40%,rgba(0,0,0,.32) 58%,rgba(0,0,0,.8) 100%)"></div>
+<div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 28px;flex-wrap:wrap">
+<img src="assets/img/Logo_Covarte_White_RGB.png" alt="Covarte" style="height:18px;width:auto">
+<div style="display:flex;gap:20px;align-items:center;color:#fff;font-size:13px;flex-wrap:wrap"><span>Voordelen</span><span>Materiaal</span><span>Realisaties</span><span>Stalen aanvragen</span><span class="btn btn-white" style="min-height:36px;font-size:13px;padding:0 16px">Download brochure</span></div>
+</div>
+<div style="position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px 28px;gap:24px">
+<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
 <span style="background:rgba(0,0,0,.5);color:#fff;font-size:13px;letter-spacing:1px;padding:6px 12px">Gevelbekleding in keramiek</span>
-<div style="color:#fff;font-weight:600;font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:-1px;max-width:640px">Keramische gevels die jaren mooi blijven</div>
+<div style="color:#fff;font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:1.1;letter-spacing:-1.2px;max-width:760px">Keramische gevels die jaren mooi blijven</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+<ul style="margin:0;padding:0;list-style:none;color:#fff;font-size:16px;line-height:26px"><li>UV-bestendig en kleurvast</li><li>Vorst- en weerbestendig</li><li>Op maat verzaagd</li><li>Diktes van 5, 6 en 12 mm</li></ul>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn btn-white">Download de gevelbrochure</span><span class="btn btn-gw">Vraag stalen aan</span></div>
+</div>
 </div>
 </div>
 </div>
@@ -271,11 +280,21 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <!-- 04 Rich Text -->
 <section class="mod" id="rich-text">
 <div class="mod-head">
-<div class="mod-title"><p class="label">04</p><h2>Rich Text <span class="badge b-ok">Bestaat</span></h2><p>De standaardmodule van HubSpot, voor statements, intro's en afsluitende oproepen.</p></div>
+<div class="mod-title"><p class="label">04</p><h2>Rich Text <span class="badge b-ok">Bestaat</span></h2><p>De standaardmodule van HubSpot, voor statements, intro's en afsluitende oproepen. Over de volle breedte, als smalle tekstkolom of in twee kolommen.</p></div>
 <div class="opts">
-<div class="opt"><b>Lay-out</b><span class="chip">titel boven</span><span class="chip new">titel links, tekst rechts</span></div>
+<div class="opt"><b>Koppen</b><span class="chip">H1</span><span class="chip">H2</span><span class="chip">H3</span><span class="chip">H4</span><span class="chip">H5</span><span class="chip">H6 (label)</span></div>
+<div class="opt"><b>Breedte</b><span class="chip">volledige breedte</span><span class="chip">smalle tekstkolom</span><span class="chip new">titel links, tekst rechts</span></div>
 <div class="opt"><b>Lijn</b><span class="chip new">verticale lijn aan/uit</span></div>
 <div class="opt"><b>Achtergrond</b><span class="chip">wit</span><span class="chip">lichtgrijs</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Volledige breedte</b><span>één kolom, koppen naar keuze</span></div>
+<div class="frame pad" style="display:flex;flex-direction:column;gap:14px">
+<p class="label">H6 – label</p>
+<div class="h2">H2 – Gemaakt voor regen, wind en zon</div>
+<div style="color:#000;font-size:22px;line-height:28px">H4 – Duurzamer dan hout, Trespa en vezelcement</div>
+<p class="p" style="max-width:900px">Lopende tekst over de volle breedte van de container. Rich Text ondersteunt alle koppen, lijsten, links en vet, zoals de redacteur gewend is in HubSpot.</p>
 </div>
 </div>
 <div class="ex">
@@ -298,10 +317,12 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <!-- 05 Featured List -->
 <section class="mod" id="featured-list">
 <div class="mod-head">
-<div class="mod-title"><p class="label">05</p><h2>Featured List <span class="badge b-ext">Uitbreiding</span></h2><p>De meest veelzijdige module: vier weergaven met dezelfde inhoud (titel, items, optioneel beeld).</p></div>
+<div class="mod-title"><p class="label">05</p><h2>Featured List <span class="badge b-ext">Uitbreiding</span></h2><p>De meest veelzijdige module: vier weergaven met dezelfde inhoud (titel, items, optioneel beeld). Items voeg je onbeperkt toe: drie kerncijfers kunnen er ook zes zijn.</p></div>
 <div class="opts">
+<div class="opt"><b>Items</b><span class="chip">onbeperkt toevoegen</span><span class="chip">volgorde slepen</span></div>
 <div class="opt"><b>Weergave</b><span class="chip">lijst</span><span class="chip new">kerncijfers</span><span class="chip new">stappen</span><span class="chip">tekst naast beeld</span></div>
 <div class="opt"><b>Markering</b><span class="chip new">driehoek</span><span class="chip new">cirkel</span><span class="chip new">vierkant</span><span class="chip">geen</span></div>
+<div class="opt"><b>Naast beeld</b><span class="chip new">lijst</span><span class="chip new">rich text</span></div>
 <div class="opt"><b>Beeld</b><span class="chip">links</span><span class="chip">rechts</span><span class="chip new">1–3 beelden</span></div>
 <div class="opt"><b>Gedrag</b><span class="chip new">tekst scrolt mee</span><span class="chip new">lijn aan/uit</span></div>
 </div>
@@ -315,7 +336,7 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </div>
 <div class="ex">
-<div class="ex-label"><b>Kerncijfers</b></div>
+<div class="ex-label"><b>Kerncijfers</b><span>hier 3 items, maar het kunnen er evenveel zijn als je wilt</span></div>
 <div class="frame pad split">
 <div class="a"><p class="label">Waarom Covarte</p></div>
 <div class="b"><div class="fact"><span class="v">5, 6 en 12 mm</span><span class="l">Beschikbare diktes</span></div><div class="fact"><span class="v">Op maat</span><span class="l">Verzaagd in eigen werkplaats</span></div><div class="fact" style="border-bottom:1px solid #c4c4c4"><span class="v">Geen zaagwerk</span><span class="l">Op de werf</span></div></div>
@@ -330,14 +351,14 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </div>
 <div class="ex">
-<div class="ex-label"><b>Tekst naast beeld</b><span>beeld links of rechts, tekst kan meescrollen naast 1–3 beelden</span></div>
+<div class="ex-label"><b>Tekst naast beeld</b><span>kies lijst of rich text, en beeld links of rechts · tekst kan meescrollen naast 1–3 beelden</span></div>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
 <div class="frame pad split" style="align-items:center">
 <div style="flex:1 1 160px;min-width:0;padding-right:20px"><div style="aspect-ratio:4/5;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_hoek.jpg" alt=""></div></div>
-<div style="flex:1 1 160px;min-width:0;padding-left:20px;border-left:1px solid #c4c4c4;display:flex;flex-direction:column;gap:10px"><p class="label">Beeld links</p><div class="h3" style="font-weight:600">Een gevel die niet verkleurt</div><div class="item" style="padding:8px 0"><b style="font-size:15px"><i class="mk tri"></i>UV-bestendig</b></div><div class="item" style="padding:8px 0"><b style="font-size:15px"><i class="mk tri"></i>Vorstbestendig</b></div></div>
+<div style="flex:1 1 160px;min-width:0;padding-left:20px;border-left:1px solid #c4c4c4;display:flex;flex-direction:column;gap:10px"><p class="label">Lijst · beeld links</p><div class="h3" style="font-weight:600">Een gevel die niet verkleurt</div><div class="item" style="padding:8px 0"><b style="font-size:15px"><i class="mk tri"></i>UV-bestendig</b></div><div class="item" style="padding:8px 0"><b style="font-size:15px"><i class="mk tri"></i>Vorstbestendig</b></div></div>
 </div>
 <div class="frame pad split" style="align-items:center">
-<div style="flex:1 1 160px;min-width:0;padding-right:20px;border-right:1px solid #c4c4c4;display:flex;flex-direction:column;gap:10px"><p class="label">Beeld rechts</p><div class="h3" style="font-weight:600">Van staal naar gevel</div><p class="p" style="font-size:14px;line-height:22px">Tekst blijft staan terwijl de beelden voorbij scrollen.</p><span class="btn btn-black" style="align-self:flex-start;min-height:40px;font-size:14px">Vraag stalen aan</span></div>
+<div style="flex:1 1 160px;min-width:0;padding-right:20px;border-right:1px solid #c4c4c4;display:flex;flex-direction:column;gap:10px"><p class="label">Rich text · beeld rechts</p><div class="h3" style="font-weight:600">Van staal naar gevel</div><p class="p" style="font-size:14px;line-height:22px">Tekst blijft staan terwijl de beelden voorbij scrollen.</p><span class="btn btn-black" style="align-self:flex-start;min-height:40px;font-size:14px">Vraag stalen aan</span></div>
 <div style="flex:1 1 160px;min-width:0;padding-left:20px;display:flex;flex-direction:column;gap:8px"><div style="aspect-ratio:16/10;overflow:hidden"><img class="img" src="assets/img/residentieel_hoek_tuin.jpg" alt=""></div><div style="aspect-ratio:16/10;overflow:hidden"><img class="img" src="assets/img/realisatie_hoogbouw.jpg" alt=""></div></div>
 </div>
 </div>
@@ -349,6 +370,7 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <div class="mod-head">
 <div class="mod-title"><p class="label">06</p><h2>Card Grid <span class="badge b-ok">Bestaat</span></h2><p>Kaarten met beeld, titel en ondertitel. Werkt met elk aantal kaarten: een onvolledige laatste rij lijnt links uit.</p></div>
 <div class="opts">
+<div class="opt"><b>Kaarten</b><span class="chip">onbeperkt toevoegen</span></div>
 <div class="opt"><b>Per rij</b><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">5</span><span class="chip">6</span></div>
 <div class="opt"><b>Ratio</b><span class="chip">2:3</span><span class="chip">4:3</span><span class="chip">1:1</span><span class="chip">16:9</span></div>
 <div class="opt"><b>Extra</b><span class="chip new">tags onder de kaarten</span><span class="chip">knop eronder</span></div>
@@ -380,6 +402,7 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <div class="mod-head">
 <div class="mod-title"><p class="label">07</p><h2>Image gallery met lightbox <span class="badge b-new">Nieuw</span></h2><p>Realisaties als gesloten blok. Klik op een beeld om het groot te bekijken, met vorige en volgende.</p></div>
 <div class="opts">
+<div class="opt"><b>Foto's</b><span class="chip new">onbeperkt toevoegen</span></div>
 <div class="opt"><b>Patroon</b><span class="chip new">mozaïek per 6 foto's</span><span class="chip new">gelijk raster</span></div>
 <div class="opt"><b>Lightbox</b><span class="chip new">alle foto's van de module</span><span class="chip new">bijschrift + teller</span></div>
 <div class="opt"><b>Mobiel</b><span class="chip new">2 kolommen</span></div>

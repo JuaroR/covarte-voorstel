@@ -104,22 +104,23 @@ figcaption span{color:#6b6b6b;font-size:13px}
 <a href="#basis"><span class="n">00</span>Kleur, type en knoppen</a>
 <div class="grp">Modules</div>
 <a href="#navigation"><span class="n">01</span>Navigation</a>
-<a href="#custom-image"><span class="n">02</span>Custom Image</a>
-<a href="#rich-text"><span class="n">03</span>Rich Text</a>
-<a href="#featured-list"><span class="n">04</span>Featured List</a>
-<a href="#card-grid"><span class="n">05</span>Card Grid</a>
-<a href="#gallery"><span class="n">06</span>Image gallery</a>
-<a href="#video"><span class="n">07</span>Video</a>
-<a href="#button-group"><span class="n">08</span>Button Group</a>
-<a href="#form"><span class="n">09</span>Form</a>
-<a href="#footer"><span class="n">10</span>Footer</a>
+<a href="#hero"><span class="n">02</span>Hero</a>
+<a href="#custom-image"><span class="n">03</span>Custom Image</a>
+<a href="#rich-text"><span class="n">04</span>Rich Text</a>
+<a href="#featured-list"><span class="n">05</span>Featured List</a>
+<a href="#card-grid"><span class="n">06</span>Card Grid</a>
+<a href="#gallery"><span class="n">07</span>Image gallery</a>
+<a href="#video"><span class="n">08</span>Video</a>
+<a href="#button-group"><span class="n">09</span>Button Group</a>
+<a href="#form"><span class="n">10</span>Form</a>
+<a href="#footer"><span class="n">11</span>Footer</a>
 </aside>
 
 <main>
 <section class="intro">
 <p class="label">Covarte · HubSpot-thema</p>
 <h1>Modules en opties</h1>
-<p class="lead">De landingspagina's zijn opgebouwd uit tien modules. Negen bestaan al uit het thema van Energetica Natura, één is nieuw. Per module zie je wat je in HubSpot kunt instellen en hoe dat eruitziet. Dezelfde modules worden later in de stijl van Coeck gezet.</p>
+<p class="lead">De landingspagina's zijn opgebouwd uit elf modules. Negen bestaan al uit het thema van Energetica Natura, twee zijn nieuw: de Hero en de Image gallery. Per module zie je wat je in HubSpot kunt instellen en hoe dat eruitziet. Dezelfde modules worden later in de stijl van Coeck gezet.</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px">
 <span><span class="badge b-ok">Bestaat</span> &nbsp;klaar voor gebruik</span>
 <span><span class="badge b-ext">Uitbreiding</span> &nbsp;bestaande module met nieuwe opties</span>
@@ -190,18 +191,20 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 02 Custom Image -->
-<section class="mod" id="custom-image">
+<!-- 02 Hero -->
+<section class="mod" id="hero">
 <div class="mod-head">
-<div class="mod-title"><p class="label">02</p><h2>Custom Image <span class="badge b-ext">Uitbreiding</span></h2><p>Een foto die altijd mooi de gekozen ratio vult. Nieuw: tekst en knoppen op het beeld, voor de hero.</p></div>
+<div class="mod-title"><p class="label">02</p><h2>Hero <span class="badge b-new">Nieuw</span></h2><p>Het eerste blok van elke landingspagina. Eén module met drie lay-outs, zodat je per pagina kiest wat past: beeld, beeld naast tekst of meteen een formulier.</p></div>
 <div class="opts">
-<div class="opt"><b>Ratio</b><span class="chip">16:9</span><span class="chip">4:3</span><span class="chip">1:1</span><span class="chip">4:5</span><span class="chip new">schermvullend</span></div>
-<div class="opt"><b>Tekst op beeld</b><span class="chip new">label</span><span class="chip new">titel</span><span class="chip new">feitenlijst</span><span class="chip new">Button Group</span></div>
-<div class="opt"><b>Overlay</b><span class="chip new">licht</span><span class="chip new">middel</span><span class="chip new">donker</span></div>
+<div class="opt"><b>Lay-out</b><span class="chip new">beeld met tekst erop</span><span class="chip new">tekst links, foto rechts</span><span class="chip new">tekst links, formulier rechts</span></div>
+<div class="opt"><b>Inhoud</b><span class="chip new">label</span><span class="chip new">titel</span><span class="chip new">intro</span><span class="chip new">feitenlijst</span><span class="chip new">Button Group</span></div>
+<div class="opt"><b>Beeld</b><span class="chip new">overlay licht / middel / donker</span><span class="chip new">foto links of rechts</span></div>
+<div class="opt"><b>Formulier</b><span class="chip new">HubSpot-formulier</span><span class="chip new">aanspreekpunt</span></div>
+<div class="opt"><b>Hoogte</b><span class="chip new">schermvullend</span><span class="chip new">compact</span></div>
 </div>
 </div>
 <div class="ex">
-<div class="ex-label"><b>Hero</b><span>schermvullend, overlay donker, tekst op beeld</span></div>
+<div class="ex-label"><b>A. Beeld met tekst erop</b><span>schermvullend, overlay donker · pagina Gevelbekleding</span></div>
 <div class="frame" style="height:420px;display:flex;flex-direction:column;justify-content:flex-end">
 <img class="img" src="assets/img/hero_appartementsgebouw.jpg" alt="Appartementsgebouw met keramische gevelbekleding" style="position:absolute;inset:0">
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 45%,rgba(0,0,0,.75))"></div>
@@ -213,7 +216,49 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </div>
 <div class="ex">
-<div class="ex-label"><b>Zonder tekst</b><span>dezelfde foto in de vier ratio's</span></div>
+<div class="ex-label"><b>B. Tekst links, foto rechts</b><span>compact, op lichtgrijs</span></div>
+<div class="frame grey split" style="align-items:stretch">
+<div style="flex:1 1 320px;min-width:0;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:18px">
+<p class="label">Gevelbekleding in keramiek</p>
+<div style="color:#000;font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:1.1;letter-spacing:-1px">Keramische gevels die jaren mooi blijven</div>
+<p class="p">UV-bestendig, kleurvast en bijna onderhoudsvrij. Op maat verzaagd voor de werf.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn btn-black">Download de brochure</span><span class="btn btn-line">Vraag stalen aan</span></div>
+</div>
+<div style="flex:1 1 320px;min-width:0;min-height:340px;position:relative"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt="Residentiële gevel in grijze keramiek" style="position:absolute;inset:0"></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>C. Tekst links, formulier rechts</b><span>met aanspreekpunt · pagina Stalen aanvragen</span></div>
+<div class="frame grey pad split" style="gap:24px 0">
+<div style="flex:1 1 300px;min-width:0;padding-right:clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:16px">
+<p class="label">Gratis stalen</p>
+<div style="color:#000;font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-1px">Kleur en kwaliteit beoordeel je in het echt</div>
+<div class="item" style="border:0;padding:4px 0"><b style="font-size:15px"><i class="mk ci"></i>Van effen wit tot marmer, beton en corten</b></div>
+<div class="item" style="border:0;padding:4px 0"><b style="font-size:15px"><i class="mk ci"></i>Samen kiezen we de juiste platen</b></div>
+<div class="contact" style="background:#fff"><div class="avatar"></div><div style="display:flex;flex-direction:column;font-size:14px;line-height:20px"><span>Vragen over je project?</span><span style="color:#000;font-size:16px">[Naam contactpersoon]</span><span>Contactpersoon gevelprojecten</span></div></div>
+</div>
+<div style="flex:1 1 320px;min-width:0;background:#fff;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 14px;align-content:start">
+<div style="grid-column:1/-1;color:#000;font-weight:600;font-size:22px">Vraag je stalen aan</div>
+<label class="field"><span>Voornaam <span class="req">*</span></span><input type="text"></label>
+<label class="field"><span>Achternaam <span class="req">*</span></span><input type="text"></label>
+<label class="field" style="grid-column:1/-1"><span>Bedrijfs-e-mail <span class="req">*</span></span><input type="email"></label>
+<span class="btn btn-black" style="grid-column:1/-1">Vraag mijn stalen aan</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 03 Custom Image -->
+<section class="mod" id="custom-image">
+<div class="mod-head">
+<div class="mod-title"><p class="label">03</p><h2>Custom Image <span class="badge b-ok">Bestaat</span></h2><p>Een foto die altijd mooi de gekozen ratio vult. Tekst op het beeld hoort bij de Hero, niet hier.</p></div>
+<div class="opts">
+<div class="opt"><b>Ratio</b><span class="chip">16:9</span><span class="chip">4:3</span><span class="chip">1:1</span><span class="chip">4:5</span></div>
+<div class="opt"><b>Extra</b><span class="chip">bijschrift</span><span class="chip">link</span></div>
+</div>
+</div>
+<div class="ex">
+<div class="ex-label"><b>Dezelfde foto in de vier ratio's</b></div>
 <div class="grid" style="grid-template-columns:2fr 1.5fr 1.15fr 0.95fr;align-items:end">
 <figure><div style="aspect-ratio:16/9;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt=""></div><figcaption>16:9</figcaption></figure>
 <figure><div style="aspect-ratio:4/3;overflow:hidden"><img class="img" src="assets/img/realisatie_residentieel_raamnissen.jpg" alt=""></div><figcaption>4:3</figcaption></figure>
@@ -223,10 +268,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 03 Rich Text -->
+<!-- 04 Rich Text -->
 <section class="mod" id="rich-text">
 <div class="mod-head">
-<div class="mod-title"><p class="label">03</p><h2>Rich Text <span class="badge b-ok">Bestaat</span></h2><p>De standaardmodule van HubSpot, voor statements, intro's en afsluitende oproepen.</p></div>
+<div class="mod-title"><p class="label">04</p><h2>Rich Text <span class="badge b-ok">Bestaat</span></h2><p>De standaardmodule van HubSpot, voor statements, intro's en afsluitende oproepen.</p></div>
 <div class="opts">
 <div class="opt"><b>Lay-out</b><span class="chip">titel boven</span><span class="chip new">titel links, tekst rechts</span></div>
 <div class="opt"><b>Lijn</b><span class="chip new">verticale lijn aan/uit</span></div>
@@ -250,10 +295,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 04 Featured List -->
+<!-- 05 Featured List -->
 <section class="mod" id="featured-list">
 <div class="mod-head">
-<div class="mod-title"><p class="label">04</p><h2>Featured List <span class="badge b-ext">Uitbreiding</span></h2><p>De meest veelzijdige module: vier weergaven met dezelfde inhoud (titel, items, optioneel beeld).</p></div>
+<div class="mod-title"><p class="label">05</p><h2>Featured List <span class="badge b-ext">Uitbreiding</span></h2><p>De meest veelzijdige module: vier weergaven met dezelfde inhoud (titel, items, optioneel beeld).</p></div>
 <div class="opts">
 <div class="opt"><b>Weergave</b><span class="chip">lijst</span><span class="chip new">kerncijfers</span><span class="chip new">stappen</span><span class="chip">tekst naast beeld</span></div>
 <div class="opt"><b>Markering</b><span class="chip new">driehoek</span><span class="chip new">cirkel</span><span class="chip new">vierkant</span><span class="chip">geen</span></div>
@@ -299,10 +344,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 05 Card Grid -->
+<!-- 06 Card Grid -->
 <section class="mod" id="card-grid">
 <div class="mod-head">
-<div class="mod-title"><p class="label">05</p><h2>Card Grid <span class="badge b-ok">Bestaat</span></h2><p>Kaarten met beeld, titel en ondertitel. Werkt met elk aantal kaarten: een onvolledige laatste rij lijnt links uit.</p></div>
+<div class="mod-title"><p class="label">06</p><h2>Card Grid <span class="badge b-ok">Bestaat</span></h2><p>Kaarten met beeld, titel en ondertitel. Werkt met elk aantal kaarten: een onvolledige laatste rij lijnt links uit.</p></div>
 <div class="opts">
 <div class="opt"><b>Per rij</b><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">5</span><span class="chip">6</span></div>
 <div class="opt"><b>Ratio</b><span class="chip">2:3</span><span class="chip">4:3</span><span class="chip">1:1</span><span class="chip">16:9</span></div>
@@ -330,10 +375,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 06 Gallery -->
+<!-- 07 Gallery -->
 <section class="mod" id="gallery">
 <div class="mod-head">
-<div class="mod-title"><p class="label">06</p><h2>Image gallery met lightbox <span class="badge b-new">Nieuw</span></h2><p>Realisaties als gesloten blok. Klik op een beeld om het groot te bekijken, met vorige en volgende.</p></div>
+<div class="mod-title"><p class="label">07</p><h2>Image gallery met lightbox <span class="badge b-new">Nieuw</span></h2><p>Realisaties als gesloten blok. Klik op een beeld om het groot te bekijken, met vorige en volgende.</p></div>
 <div class="opts">
 <div class="opt"><b>Patroon</b><span class="chip new">mozaïek per 6 foto's</span><span class="chip new">gelijk raster</span></div>
 <div class="opt"><b>Lightbox</b><span class="chip new">alle foto's van de module</span><span class="chip new">bijschrift + teller</span></div>
@@ -361,10 +406,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 07 Video -->
+<!-- 08 Video -->
 <section class="mod" id="video">
 <div class="mod-head">
-<div class="mod-title"><p class="label">07</p><h2>Video <span class="badge b-ok">Bestaat</span></h2><p>Eigen videobestand of YouTube/Vimeo, met een coverbeeld. Vaak naast een Featured List.</p></div>
+<div class="mod-title"><p class="label">08</p><h2>Video <span class="badge b-ok">Bestaat</span></h2><p>Eigen videobestand of YouTube/Vimeo, met een coverbeeld. Vaak naast een Featured List.</p></div>
 <div class="opts">
 <div class="opt"><b>Bron</b><span class="chip">bestand</span><span class="chip">YouTube</span><span class="chip">Vimeo</span></div>
 <div class="opt"><b>Ratio</b><span class="chip">16:9</span><span class="chip">16:10</span></div>
@@ -377,10 +422,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 08 Button Group -->
+<!-- 09 Button Group -->
 <section class="mod" id="button-group">
 <div class="mod-head">
-<div class="mod-title"><p class="label">08</p><h2>Button Group <span class="badge b-ok">Bestaat</span></h2><p>Eén of twee knoppen. Werkt los of in een andere module (hero, Rich Text, Featured List).</p></div>
+<div class="mod-title"><p class="label">09</p><h2>Button Group <span class="badge b-ok">Bestaat</span></h2><p>Eén of twee knoppen. Werkt los of in een andere module (Hero, Rich Text, Featured List).</p></div>
 <div class="opts">
 <div class="opt"><b>Aantal</b><span class="chip">1</span><span class="chip">2</span></div>
 <div class="opt"><b>Stijl</b><span class="chip">primair</span><span class="chip">secundair (lijn)</span><span class="chip">op foto</span></div>
@@ -397,10 +442,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 09 Form -->
+<!-- 10 Form -->
 <section class="mod" id="form">
 <div class="mod-head">
-<div class="mod-title"><p class="label">09</p><h2>Form <span class="badge b-ext">Uitbreiding</span></h2><p>Het HubSpot-formulier, in een witte kaart. Naast de tekst, met optioneel een aanspreekpunt. Na verzenden een bedankscherm.</p></div>
+<div class="mod-title"><p class="label">10</p><h2>Form <span class="badge b-ext">Uitbreiding</span></h2><p>Het HubSpot-formulier, in een witte kaart. Naast de tekst, met optioneel een aanspreekpunt. Na verzenden een bedankscherm.</p></div>
 <div class="opts">
 <div class="opt"><b>Formulier</b><span class="chip">elk HubSpot-formulier</span><span class="chip">velden in groepen</span></div>
 <div class="opt"><b>Ernaast</b><span class="chip">tekst</span><span class="chip new">aanspreekpunt</span><span class="chip">beeld</span></div>
@@ -427,10 +472,10 @@ figcaption span{color:#6b6b6b;font-size:13px}
 </div>
 </section>
 
-<!-- 10 Footer -->
+<!-- 11 Footer -->
 <section class="mod" id="footer">
 <div class="mod-head">
-<div class="mod-title"><p class="label">10</p><h2>Footer <span class="badge b-ok">Bestaat</span></h2><p>Logo en contactgegevens, op een lichtgrijze achtergrond.</p></div>
+<div class="mod-title"><p class="label">11</p><h2>Footer <span class="badge b-ok">Bestaat</span></h2><p>Logo en contactgegevens, op een lichtgrijze achtergrond.</p></div>
 <div class="opts">
 <div class="opt"><b>Inhoud</b><span class="chip">logo</span><span class="chip">adres</span><span class="chip">telefoon</span><span class="chip">e-mail</span><span class="chip">links</span></div>
 </div>

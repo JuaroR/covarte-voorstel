@@ -82,6 +82,8 @@
     '.fb-item p{margin:2px 0 0;color:#444;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
     '.fb-meta{font-size:12px;color:#777}' +
     '.fb-empty{padding:24px 8px;color:#777}' +
+    '.fb-who{font-size:13px;color:#555}.fb-who button{border:0;background:none;padding:0;color:var(--fb-accent);text-decoration:underline;text-underline-offset:3px}.fb-who[hidden]{display:none}' +
+    '.fb-lbl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#555}' +
     '.fb-note{padding:10px 20px;font-size:12px;color:#8a5a00;background:#fff7e6}' +
     '.fb-layer{position:absolute;top:0;left:0;width:0;height:0;z-index:2147483500}' +
     '.fb-pin{position:absolute;width:30px;height:30px;margin:-30px 0 0 0;border:2px solid #fff;border-radius:50% 50% 50% 0;background:var(--fb-accent);color:#fff;font-size:12px;font-weight:600;line-height:26px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:0}' +
@@ -122,6 +124,7 @@
     '<div class="fb-head"><b>Feedback op deze pagina</b><button type="button" class="fb-x" aria-label="Sluiten">×</button></div>' +
     (REMOTE ? '' : '<div class="fb-note">Testmodus: comments worden alleen in deze browser bewaard.</div>') +
     '<div class="fb-tools"><button type="button" class="fb-add">+ Comment plaatsen</button>' +
+    '<span class="fb-who" hidden>Je reageert als <b></b> · <button type="button">Naam wijzigen</button></span>' +
     '<div class="fb-tabs"><button type="button" data-tab="open" aria-pressed="true">Open</button><button type="button" data-tab="res" aria-pressed="false">Opgelost</button></div></div>' +
     '<div class="fb-list"></div>';
   var bar = el('div', 'fb-bar', '<span>Klik op de plek waar je een comment wilt plaatsen.</span><button type="button">Annuleer</button>'); bar.hidden = true;
@@ -170,6 +173,8 @@
 
   /* ---------- weergave ---------- */
   function render() {
+    var who = panel.querySelector('.fb-who'), nm = getName();
+    who.hidden = !nm; who.querySelector('b').textContent = nm;
     var open = tops().filter(function (c) { return !c.resolved; });
     fab.querySelector('.fb-n').textContent = open.length;
 
@@ -220,7 +225,7 @@
   function closePop() { pop.hidden = true; openId = null; draft = null; render(); }
 
   function nameField() {
-    return getName() ? '' : '<input class="fb-name" placeholder="Je naam" maxlength="80" autocomplete="name">';
+    return getName() ? '' : '<label class="fb-lbl">Je naam<input class="fb-name" placeholder="Voor- en achternaam" maxlength="80" autocomplete="name"></label>';
   }
   function readName(scope) {
     var f = scope.querySelector('.fb-name'); if (f) { var v = f.value.trim(); if (v) setName(v); return v; }
@@ -249,7 +254,7 @@
     pop.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center"><b>Nieuwe comment</b><button type="button" class="fb-x" data-act="close" aria-label="Sluiten">×</button></div>' +
       nameField() +
-      '<textarea class="fb-body" placeholder="Wat wil je hier aanpassen of vragen?" maxlength="4000"></textarea>' +
+      '<label class="fb-lbl">Je comment<textarea class="fb-body" placeholder="Wat wil je hier aanpassen of vragen?" maxlength="4000"></textarea></label>' +
       '<span class="fb-err" hidden></span>' +
       '<div class="fb-row"><button type="button" class="fb-btn ghost" data-act="close">Annuleer</button><button type="button" class="fb-btn" data-act="post">Plaatsen</button></div>';
     render(); placePopAt(d.page_x, d.page_y);
@@ -329,6 +334,10 @@
   fab.addEventListener('click', function () { panel.hidden = !panel.hidden; });
   panel.querySelector('.fb-x').addEventListener('click', function () { panel.hidden = true; });
   panel.querySelector('.fb-add').addEventListener('click', startPlacing);
+  panel.querySelector('.fb-who button').addEventListener('click', function () {
+    try { localStorage.removeItem('fb-name'); } catch (e) {}
+    if (openId) openThread(openId); else render();
+  });
   bar.querySelector('button').addEventListener('click', stopPlacing);
   panel.querySelectorAll('[data-tab]').forEach(function (t) {
     t.addEventListener('click', function () { tab = t.getAttribute('data-tab'); syncTabs(); render(); });

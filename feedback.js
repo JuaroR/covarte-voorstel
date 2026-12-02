@@ -4,8 +4,8 @@
 (function () {
   'use strict';
 
-  var SUPABASE_URL = '';       // bv. https://abcd1234.supabase.co
-  var SUPABASE_ANON_KEY = '';  // de publieke anon key
+  var SUPABASE_URL = 'https://mqdxtacichisgckzjckk.supabase.co';       // bv. https://abcd1234.supabase.co
+  var SUPABASE_ANON_KEY = 'sb_publishable_gpzDoPPe_X7omOr2d1RMYQ_AVuiSNof';  // de publieke anon key
   var TABLE = 'feedback_comments';
   var POLL_MS = 15000;
 
@@ -41,15 +41,18 @@
   function req(method, query, body) {
     return fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/' + TABLE + query, {
       method: method,
-      headers: {
-        apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
-        'Content-Type': 'application/json', Prefer: 'return=representation'
-      },
+      headers: headers(),
       body: body ? JSON.stringify(body) : undefined
     }).then(function (r) {
       if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.status); });
       return r.json();
     });
+  }
+  function headers() {
+    var h = { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json', Prefer: 'return=representation' };
+    // de nieuwe publishable keys (sb_publishable_…) gaan enkel in apikey, de oude anon key ook als Bearer
+    if (!/^sb_/.test(SUPABASE_ANON_KEY)) h.Authorization = 'Bearer ' + SUPABASE_ANON_KEY;
+    return h;
   }
   function localAll() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { return []; } }
   function localSave(a) { try { localStorage.setItem(LS_KEY, JSON.stringify(a)); } catch (e) {} }

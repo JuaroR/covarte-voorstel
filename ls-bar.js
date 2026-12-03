@@ -77,7 +77,7 @@
   bar.innerHTML =
     '<div class="lsb-box"><div class="lsb-start">' +
     '<a class="lsb-logo" href="https://www.leadstreet.be" target="_blank" rel="noopener" aria-label="leadstreet"><img src="assets/img/leadstreet-logo.png" alt="leadstreet"></a>' +
-    '<span class="lsb-ctx">' + esc(TITLE) + (BRAND ? ' · <b>' + esc(BRAND) + '</b>' : '') + '</span>' +
+    '<span class="lsb-ctx">' + esc(TITLE) + (BRAND ? ' voor <b>' + esc(BRAND) + '</b>' : '') + '</span>' +
     '<div class="lsb-nav" role="navigation" aria-label="Voorstel">' +
     link('index.html', 'Pagina\'s') + link('modules.html', 'Modules') +
     (OTHER_URL ? '<a href="' + esc(OTHER_URL) + '">' + esc(OTHER) + ' →</a>' : '') +

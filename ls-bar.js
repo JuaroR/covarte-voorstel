@@ -90,7 +90,6 @@
     (CONTACT.phone ? '<a href="tel:' + esc(CONTACT.phone.replace(/\s/g, '')) + '">' + esc(CONTACT.phone) + '</a>' : '') + '</div>' +
     '<a class="lsb-cta" href="' + esc(mail) + '">Stuur een mail</a>' +
     '</div></div>' +
-    '<a class="lsb-cta" href="' + esc(mail) + '">Contacteer ons</a>' +
     '</div></div>';
 
   function mount() {

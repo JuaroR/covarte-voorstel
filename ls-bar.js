@@ -21,13 +21,10 @@
 
   var css = '' +
     '.lsb,.lsb *{box-sizing:border-box;font-family:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:normal;text-transform:none}' +
-    /* rode strook met gradient en grid, zoals de hero van leadstreet.be */
-    '.lsb{position:relative;z-index:2147483000;padding:0 clamp(0px,4.4vw,64px) 24px;color:#404040;font-size:14px;line-height:20px;' +
-      'background-color:#b91c21;' +
-      'background-image:linear-gradient(to right,rgba(250,250,250,.2) 1px,transparent 1px),linear-gradient(rgba(250,250,250,.2) 1px,transparent 1px),linear-gradient(#b91c21,#a61a1e);' +
-      'background-size:80px 80px,80px 80px,100% 100%;background-position:center top,center top,0 0}' +
-    /* witte balk, vast tegen de bovenrand, onderaan afgerond */
-    '.lsb-box{max-width:1312px;margin:0 auto;height:72px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fafafa;border:1px solid #e5e5e5;border-top-color:transparent;border-radius:0 0 24px 24px}' +
+    /* zwevende witte balk, vast tegen de bovenrand, onderaan afgerond (zoals leadstreet.be na het scrollen) */
+    '.lsb{position:fixed;top:0;left:50%;z-index:2147483000;width:min(1312px,calc(100% - 128px));transform:translateX(-50%);transition:transform .35s ease;color:#404040;font-size:14px;line-height:20px}' +
+    '.lsb.lsb-hide{transform:translate(-50%,-110%)}' +
+    '.lsb-box{height:72px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fafafa;border:1px solid #e5e5e5;border-top:0;border-radius:0 0 24px 24px;box-shadow:0 10px 30px -16px rgba(0,0,0,.25)}' +
     '.lsb-start{min-width:0;display:flex;align-items:center;gap:40px}' +
     '.lsb a{color:inherit;text-decoration:none;background:none;padding:0;display:inline-flex;align-items:center;font-size:14px;font-weight:600;line-height:20px;gap:0;justify-content:flex-start;min-height:0;border:0;border-radius:0}' +
     '.lsb .lsb-logo img{width:117px;height:auto;display:block}' +
@@ -55,8 +52,8 @@
     '.lsb .lsb-row a{font-weight:500;color:#0b0a0a;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}' +
     '.lsb .lsb-card .lsb-cta{height:40px}' +
     '@media (max-width:1180px){.lsb-ctx{display:none}.lsb-start{gap:24px}}' +
-    '@media (max-width:900px){.lsb-box{padding:0 20px}.lsb-end>.lsb-cta{display:none}.lsb-name{display:none}.lsb-me>button{padding:3px}}' +
-    '@media (max-width:640px){.lsb{padding-bottom:16px}.lsb-box{height:auto;padding:12px 16px 8px;flex-wrap:wrap;row-gap:8px;border-radius:0 0 20px 20px}.lsb-start{display:contents}.lsb-nav{order:3;width:100%;gap:8px;margin-left:-8px;overflow-x:auto}.lsb .lsb-logo img{width:100px}.lsb-card{width:min(300px,calc(100vw - 32px))}}';
+    '@media (max-width:900px){.lsb{width:calc(100% - 32px)}.lsb-box{padding:0 20px}.lsb-end>.lsb-cta{display:none}.lsb-name{display:none}.lsb-me>button{padding:3px}}' +
+    '@media (max-width:640px){.lsb{width:calc(100% - 16px)}.lsb-box{height:auto;padding:12px 16px 8px;flex-wrap:wrap;row-gap:8px;border-radius:0 0 20px 20px}.lsb-start{display:contents}.lsb-nav{order:3;width:100%;gap:8px;margin-left:-8px;overflow-x:auto}.lsb .lsb-logo img{width:100px}.lsb-card{width:min(300px,calc(100vw - 32px))}}';
   if (!document.querySelector('link[href*="family=Archivo"]')) {
     var fl = document.createElement('link'); fl.rel = 'stylesheet';
     fl.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&display=swap';
@@ -99,6 +96,16 @@
     document.body.insertBefore(bar, document.body.firstChild);
     var btn = bar.querySelector('.lsb-me>button'), card = bar.querySelector('.lsb-card');
     function set(open) { card.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    var base = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
+    function space() { document.body.style.paddingTop = (base + bar.offsetHeight) + 'px'; }
+    space(); window.addEventListener('resize', space);
+    var lastY = window.scrollY;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y < 80 || y < lastY - 4) bar.classList.remove('lsb-hide');
+      else if (y > lastY + 4) { bar.classList.add('lsb-hide'); set(false); }
+      lastY = y;
+    }, { passive: true });
     btn.addEventListener('click', function (e) { e.stopPropagation(); set(card.hidden); });
     document.addEventListener('click', function (e) { if (!card.hidden && !card.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });

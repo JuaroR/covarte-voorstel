@@ -11,7 +11,7 @@
 
   var me = document.currentScript;
   var SITE = (me && me.getAttribute('data-site')) || 'covarte';
-  var ACCENT = (me && me.getAttribute('data-accent')) || '#1f1f1f';
+  var ACCENT = '#ce181b'; // leadstreet-rood, voor beide merken
   var PAGE = (location.pathname.split('/').pop() || 'index.html');
   var REMOTE = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
   var LS_KEY = 'fb-local-' + SITE;
@@ -121,7 +121,7 @@
   var fab = el('button', 'fb-fab', 'Feedback <span class="fb-n">0</span>'); fab.type = 'button';
   var panel = el('aside', 'fb-panel'); panel.hidden = true; panel.setAttribute('aria-label', 'Feedback');
   panel.innerHTML =
-    '<div class="fb-head"><b>Feedback op deze pagina</b><button type="button" class="fb-x" aria-label="Sluiten">×</button></div>' +
+    '<div class="fb-head"><span style="display:flex;flex-direction:column;gap:6px"><img src="assets/img/leadstreet-logo.png" alt="leadstreet" style="height:22px;width:auto;align-self:flex-start"><b>Feedback op deze pagina</b></span><button type="button" class="fb-x" aria-label="Sluiten">×</button></div>' +
     (REMOTE ? '' : '<div class="fb-note">Testmodus: comments worden alleen in deze browser bewaard.</div>') +
     '<div class="fb-tools"><button type="button" class="fb-add">+ Comment plaatsen</button>' +
     '<span class="fb-who" hidden>Je reageert als <b></b> · <button type="button">Naam wijzigen</button></span>' +

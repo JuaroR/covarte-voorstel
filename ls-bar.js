@@ -20,40 +20,48 @@
   var IS_LANDING = PAGE !== 'index.html' && PAGE !== 'modules.html';
 
   var css = '' +
-    '.lsb,.lsb *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:normal;text-transform:none}' +
-    '.lsb{position:relative;z-index:2147483000;padding:12px clamp(12px,2.5vw,32px);color:#1f1f1f;font-size:15px;line-height:20px;' +
-      'background-color:' + RED + ';' +
-      'background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(115deg,#d81e22 0%,' + RED + ' 45%,#8e0d10 100%);' +
-      'background-size:118px 118px,118px 118px,100% 100%;background-position:-1px -1px,-1px -1px,0 0}' +
-    '.lsb-box{max-width:1440px;margin:0 auto;min-height:64px;padding:8px 10px 8px 24px;display:flex;align-items:center;gap:28px;background:#fafafa;border-radius:16px;box-shadow:0 10px 30px -14px rgba(0,0,0,.45)}' +
-    '.lsb a{color:inherit;text-decoration:none;background:none;padding:0;display:inline-flex;align-items:center;font-size:15px;font-weight:500;line-height:20px;gap:0;justify-content:flex-start;min-height:0;border:0;border-radius:0}' +
-    '.lsb .lsb-logo img{height:30px;width:auto;display:block}' +
-    '.lsb-ctx{color:#6b6b6b;font-size:13px;white-space:nowrap;padding-left:20px;border-left:1px solid #e1e1e1}' +
-    '.lsb-ctx b{color:#1f1f1f;font-weight:600}' +
-    '.lsb-nav{display:flex;flex-direction:row;gap:28px}' +
-    '.lsb .lsb-nav a{color:#2b2b2b;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}' +
-    '.lsb .lsb-nav a:hover{color:' + RED + '}' +
-    '.lsb .lsb-nav a[aria-current=page]{border-bottom-color:' + RED + ';color:#1f1f1f}' +
-    '.lsb-end{margin-left:auto;display:flex;align-items:center;gap:12px}' +
+    '.lsb,.lsb *{box-sizing:border-box;font-family:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:normal;text-transform:none}' +
+    /* rode strook met gradient en grid, zoals de hero van leadstreet.be */
+    '.lsb{position:relative;z-index:2147483000;padding:0 clamp(0px,4.4vw,64px) 24px;color:#404040;font-size:14px;line-height:20px;' +
+      'background-color:#b91c21;' +
+      'background-image:linear-gradient(to right,rgba(250,250,250,.2) 1px,transparent 1px),linear-gradient(rgba(250,250,250,.2) 1px,transparent 1px),linear-gradient(#b91c21,#a61a1e);' +
+      'background-size:80px 80px,80px 80px,100% 100%;background-position:center top,center top,0 0}' +
+    /* witte balk, vast tegen de bovenrand, onderaan afgerond */
+    '.lsb-box{max-width:1312px;margin:0 auto;height:72px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fafafa;border:1px solid #e5e5e5;border-top-color:transparent;border-radius:0 0 24px 24px}' +
+    '.lsb-start{min-width:0;display:flex;align-items:center;gap:40px}' +
+    '.lsb a{color:inherit;text-decoration:none;background:none;padding:0;display:inline-flex;align-items:center;font-size:14px;font-weight:600;line-height:20px;gap:0;justify-content:flex-start;min-height:0;border:0;border-radius:0}' +
+    '.lsb .lsb-logo img{width:117px;height:auto;display:block}' +
+    '.lsb-nav{display:flex;flex-direction:row;align-items:center;gap:16px}' +
+    '.lsb .lsb-nav a{color:#404040;white-space:nowrap;padding:4px 8px;border-radius:8px;transition:opacity .15s}' +
+    '.lsb .lsb-nav a:hover{opacity:.7}' +
+    '.lsb .lsb-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#d02329}' +
+    '.lsb-ctx{color:#737373;font-size:13px;font-weight:500;white-space:nowrap;padding-left:16px;border-left:1px solid #e5e5e5}' +
+    '.lsb-ctx b{color:#404040;font-weight:600}' +
+    '.lsb-end{display:flex;align-items:center;gap:16px}' +
     '.lsb-me{position:relative}' +
-    '.lsb-me>button{display:flex;align-items:center;gap:10px;height:46px;border:1.5px solid ' + RED + ';background:#fff;border-radius:999px;padding:4px 18px 4px 4px;font:inherit;font-weight:600;color:#1f1f1f;cursor:pointer}' +
-    '.lsb-me>button:hover{background:#fff4f4}' +
-    '.lsb-av{width:36px;height:36px;border-radius:50%;background:' + RED + ';color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}' +
+    '.lsb-me>button{display:flex;align-items:center;gap:8px;height:36px;border:1px solid #d02329;background:transparent;border-radius:9999px;padding:2px 12px 2px 3px;font:inherit;font-size:14px;font-weight:600;color:#0b0a0a;cursor:pointer;transition:opacity .15s}' +
+    '.lsb-me>button:hover{opacity:.75}' +
+    '.lsb-av{width:28px;height:28px;border-radius:50%;background:#d02329;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}' +
     '.lsb-av img{width:100%;height:100%;object-fit:cover;display:block}' +
-    '.lsb .lsb-cta{height:46px;padding:0 22px;border-radius:999px;background:' + RED + ';color:#fff;font-weight:600;justify-content:center;white-space:nowrap}' +
-    '.lsb .lsb-cta:hover{background:#a91316}' +
-    '.lsb-card{position:absolute;right:0;top:calc(100% + 12px);width:300px;background:#fff;border-radius:16px;box-shadow:0 24px 56px -18px rgba(0,0,0,.35);border:1px solid #ececec;padding:20px;display:flex;flex-direction:column;gap:14px;color:#1f1f1f}' +
+    '.lsb .lsb-cta{height:36px;padding:8px 12px;border:1px solid #d02329;border-radius:9999px;background:#d02329;color:#fafafa;font-weight:600;justify-content:center;white-space:nowrap;transition:opacity .15s}' +
+    '.lsb .lsb-cta:hover{opacity:.85}' +
+    '.lsb-card{position:absolute;right:0;top:calc(100% + 14px);width:300px;background:#fafafa;border-radius:24px;box-shadow:0 24px 56px -18px rgba(0,0,0,.35);border:1px solid #e5e5e5;padding:20px;display:flex;flex-direction:column;gap:14px;color:#404040}' +
     '.lsb-card[hidden]{display:none}' +
     '.lsb-card .lsb-av{width:60px;height:60px;font-size:18px}' +
     '.lsb-who{display:flex;align-items:center;gap:14px}' +
-    '.lsb-who b{display:block;font-size:16px;line-height:22px}' +
-    '.lsb-who span{color:#6b6b6b;font-size:13px}' +
+    '.lsb-who b{display:block;font-size:16px;line-height:22px;color:#0b0a0a}' +
+    '.lsb-who span{color:#737373;font-size:13px}' +
     '.lsb-row{display:flex;flex-direction:column;gap:6px}' +
-    '.lsb .lsb-row a{font-weight:400;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}' +
-    '.lsb .lsb-card .lsb-cta{height:42px}' +
-    '@media (max-width:1100px){.lsb-ctx{display:none}}' +
-    '@media (max-width:820px){.lsb-end>.lsb-cta{display:none}.lsb-name{display:none}.lsb-me>button{padding:4px}.lsb-box{gap:20px}}' +
-    '@media (max-width:600px){.lsb-box{flex-wrap:wrap;gap:10px 16px;padding:10px 10px 6px 16px}.lsb-nav{order:3;width:100%;gap:22px;overflow-x:auto}.lsb .lsb-logo img{height:26px}.lsb-card{width:min(300px,calc(100vw - 40px))}}';
+    '.lsb .lsb-row a{font-weight:500;color:#0b0a0a;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}' +
+    '.lsb .lsb-card .lsb-cta{height:40px}' +
+    '@media (max-width:1180px){.lsb-ctx{display:none}.lsb-start{gap:24px}}' +
+    '@media (max-width:900px){.lsb-box{padding:0 20px}.lsb-end>.lsb-cta{display:none}.lsb-name{display:none}.lsb-me>button{padding:3px}}' +
+    '@media (max-width:640px){.lsb{padding-bottom:16px}.lsb-box{height:auto;padding:12px 16px 8px;flex-wrap:wrap;row-gap:8px;border-radius:0 0 20px 20px}.lsb-start{display:contents}.lsb-nav{order:3;width:100%;gap:8px;margin-left:-8px;overflow-x:auto}.lsb .lsb-logo img{width:100px}.lsb-card{width:min(300px,calc(100vw - 32px))}}';
+  if (!document.querySelector('link[href*="family=Archivo"]')) {
+    var fl = document.createElement('link'); fl.rel = 'stylesheet';
+    fl.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&display=swap';
+    document.head.appendChild(fl);
+  }
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -69,13 +77,13 @@
   var bar = document.createElement('header');
   bar.className = 'lsb';
   bar.innerHTML =
-    '<div class="lsb-box">' +
+    '<div class="lsb-box"><div class="lsb-start">' +
     '<a class="lsb-logo" href="https://www.leadstreet.be" target="_blank" rel="noopener" aria-label="leadstreet"><img src="assets/img/leadstreet-logo.png" alt="leadstreet"></a>' +
     '<span class="lsb-ctx">Voorstel landingspagina\'s' + (BRAND ? ' · <b>' + esc(BRAND) + '</b>' : '') + '</span>' +
     '<div class="lsb-nav" role="navigation" aria-label="Voorstel">' +
     link('index.html', 'Pagina\'s') + link('modules.html', 'Modules') +
     (OTHER_URL ? '<a href="' + esc(OTHER_URL) + '">' + esc(OTHER) + ' →</a>' : '') +
-    '</div>' +
+    '</div></div>' +
     '<div class="lsb-end">' +
     '<div class="lsb-me"><button type="button" aria-expanded="false" aria-haspopup="true">' + avatar() + '<span class="lsb-name">' + esc(CONTACT.name.split(' ')[0]) + '</span></button>' +
     '<div class="lsb-card" hidden>' +

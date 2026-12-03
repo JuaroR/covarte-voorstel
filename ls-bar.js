@@ -14,6 +14,7 @@
 
   var me = document.currentScript;
   var BRAND = (me && me.getAttribute('data-brand')) || '';
+  var TITLE = (me && me.getAttribute('data-title')) || 'Voorstel landingspagina\'s'; // wat we doen, gevolgd door de klantnaam
   var OTHER = (me && me.getAttribute('data-other')) || '';
   var OTHER_URL = (me && me.getAttribute('data-other-url')) || '';
   var PAGE = location.pathname.split('/').pop() || 'index.html';
@@ -69,14 +70,14 @@
     var cur = href === PAGE || (href === 'index.html' && IS_LANDING);
     return '<a href="' + esc(href) + '"' + (cur ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
   }
-  var mail = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Voorstel landingspagina\'s' + (BRAND ? ' ' + BRAND : ''));
+  var mail = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(TITLE + (BRAND ? ' ' + BRAND : ''));
 
   var bar = document.createElement('header');
   bar.className = 'lsb';
   bar.innerHTML =
     '<div class="lsb-box"><div class="lsb-start">' +
     '<a class="lsb-logo" href="https://www.leadstreet.be" target="_blank" rel="noopener" aria-label="leadstreet"><img src="assets/img/leadstreet-logo.png" alt="leadstreet"></a>' +
-    '<span class="lsb-ctx">Voorstel landingspagina\'s' + (BRAND ? ' · <b>' + esc(BRAND) + '</b>' : '') + '</span>' +
+    '<span class="lsb-ctx">' + esc(TITLE) + (BRAND ? ' · <b>' + esc(BRAND) + '</b>' : '') + '</span>' +
     '<div class="lsb-nav" role="navigation" aria-label="Voorstel">' +
     link('index.html', 'Pagina\'s') + link('modules.html', 'Modules') +
     (OTHER_URL ? '<a href="' + esc(OTHER_URL) + '">' + esc(OTHER) + ' →</a>' : '') +

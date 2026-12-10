@@ -131,12 +131,12 @@ section[id]{scroll-margin-top:104px}
 /* Carrousel stalen */
 .car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .car::-webkit-scrollbar{display:none}
-.car > figure{flex:0 0 clamp(220px,calc((100% - 24px) / 3.6),320px);scroll-snap-align:start}
-.carnav{display:flex;gap:8px}
+.car > figure{flex:0 0 calc((100% - 24px) / 4);scroll-snap-align:start}
+.carnav{display:flex;gap:8px;flex:none}
 .carbtn{width:48px;height:48px;border-radius:50%;border:1px solid #000000;background:transparent;color:#000000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease,color .2s ease,opacity .2s ease}
 .carbtn:hover{background:#000000;color:#ffffff}
 .carbtn:disabled{opacity:.25;cursor:default;background:transparent;color:#000000}
-@media (max-width:900px){.car > figure{flex-basis:62%}}
+@media (max-width:900px){.car > figure{flex-basis:calc((100% - 8px) / 2)}}
 </style>
 </head>
 <body>
@@ -227,7 +227,7 @@ section[id]{scroll-margin-top:104px}
 <p class="label">Materiaalkeuze</p>
 <h2 class="h2">Kies je gevel, kies je materiaal</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px;"><p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 28px;">Een greep uit het gamma, in diktes van 5, 6 en 12 mm.</p><div class="carnav" role="group" aria-label="Door de stalen bladeren"><button type="button" class="carbtn" data-car="-1" aria-label="Vorige stalen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="carbtn" data-car="1" aria-label="Volgende stalen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 24px 48px; margin-left: auto;"><p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 28px;">Een greep uit het gamma, in diktes van 5, 6 en 12 mm.</p><div class="carnav" role="group" aria-label="Door de stalen bladeren"><button type="button" class="carbtn" data-car="-1" aria-label="Vorige stalen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="carbtn" data-car="1" aria-label="Volgende stalen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>
 </div>
 <div class="cards car" id="g-stalen" tabindex="0" aria-label="Stalen, horizontaal scrollbaar">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><div style="aspect-ratio: 2 / 3; overflow: hidden; background: #efeee9;"><img class="img" src="assets/img/1_Basic_Nieve_Natural.png" alt="Staal Basic Nieve Natural"></div><figcaption style="color: #000000; font-size: 16px; line-height: 24px;">Basic Nieve Natural<br><span style="color: #6b6b6b; font-size: 14px;">Effen wit</span></figcaption></figure>

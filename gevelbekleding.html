@@ -12,7 +12,8 @@
 [hidden]{display:none!important}
 body{margin:0;background:#ffffff}
 a{color:#000000}a:hover{color:#545454}
-.wrap{max-width:1440px;margin:0 auto;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px);box-sizing:border-box}
+.wrap{max-width:1440px;margin:0 auto;padding-left:16px;padding-right:16px;box-sizing:border-box}
+@media (min-width:1280px){.wrap{padding-left:32px;padding-right:32px}}
 .img{display:block;width:100%;height:100%;object-fit:cover}
 .label{font-weight:400;font-size:14px;line-height:22px;letter-spacing:2.5px;text-transform:uppercase;margin:0;color:#2b2b2b}
 .h2{margin:0;color:#000000;font-weight:600;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-1px}
@@ -28,13 +29,22 @@ a{color:#000000}a:hover{color:#545454}
 .nav .navlink:hover{color:#dcdcdc}
 .nav .btn{min-height:44px;padding:0 22px;font-size:15px}
 .chip{display:inline-block;background:rgba(0,0,0,0.5);color:#ffffff;font-size:14px;letter-spacing:1px;padding:8px 14px}
-.split{display:flex;flex-wrap:wrap}
-.col-a{flex:1 1 400px;min-width:0;box-sizing:border-box;padding-right:clamp(24px,4vw,64px);border-right:1px solid #c4c4c4}
-.col-b{flex:2 1 560px;min-width:0;box-sizing:border-box;padding-left:clamp(24px,4vw,64px)}
+.split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;row-gap:40px}
+.split > *{grid-column:1 / -1;min-width:0;box-sizing:border-box}
+@media (min-width:1280px){
+.split{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+.split > .d4,.split > .col-a{grid-column:span 4}
+.split > .d8,.split > .col-b{grid-column:span 8}
+.col-a,.rule-l{position:relative}
+.col-a::after{content:"";position:absolute;top:0;bottom:0;right:-16px;border-right:1px solid #c4c4c4}
+.rule-l::before{content:"";position:absolute;top:0;bottom:0;left:-16px;border-left:1px solid #c4c4c4}
+}
+@media (max-width:1279px){[style*="position: sticky"]{position:static!important}}
 .item{display:flex;flex-direction:column;gap:4px;padding:20px 0;border-bottom:1px solid #c4c4c4}
 .item b{display:flex;gap:14px;align-items:center;color:#000000;font-weight:400;font-size:20px;line-height:28px}
 .item > span{padding-left:26px;font-size:16px;line-height:26px;color:#3a3a3a}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;grid-auto-flow:dense;gap:8px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;grid-auto-flow:dense;gap:16px}
+@media (min-width:1280px){.gal{gap:32px}}
 .gal .tall{grid-row:span 2}
 .gal .wide{grid-column:span 2}
 @media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.gal .wide{grid-column:span 2}}
@@ -51,7 +61,7 @@ a{color:#000000}a:hover{color:#545454}
 .tile .zoom{position:absolute;right:16px;bottom:16px;width:40px;height:40px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center}
 
 .menubtn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid currentColor;background:transparent;cursor:pointer;padding:0}
-.mpanel{position:absolute;left:0;right:0;top:100%;z-index:30;background:#ffffff;padding:8px clamp(16px,4vw,56px) 24px;display:flex;flex-direction:column;box-shadow:0 16px 32px -16px rgba(0,0,0,0.3)}
+.mpanel{position:absolute;left:0;right:0;top:100%;z-index:30;background:#ffffff;padding:8px 16px 24px;display:flex;flex-direction:column;box-shadow:0 16px 32px -16px rgba(0,0,0,0.3)}
 .mpanel .ml{color:#000000;text-decoration:none;font-size:20px;line-height:28px;padding:14px 0;border-bottom:1px solid #ededed}
 .mpanel .btn{margin-top:20px}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;box-sizing:border-box}
@@ -62,9 +72,6 @@ a{color:#000000}a:hover{color:#545454}
 @media (max-width:900px){
 .nav .navlink,.nav .navcta{display:none}
 .menubtn{display:inline-flex}
-.split{row-gap:40px}
-.split > div{padding-left:0!important;padding-right:0!important;border-left:0!important;border-right:0!important;flex-basis:100%!important}
-.split > .col-b{flex-basis:100%!important}
 [style*="position: sticky"]{position:static!important}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .hero{min-height:700px!important}
@@ -129,14 +136,14 @@ section[id]{scroll-margin-top:104px}
 @media (max-width:900px){.hero{height:auto;min-height:min(100svh,720px)!important;max-height:none}}
 
 /* Carrousel stalen */
-.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .car::-webkit-scrollbar{display:none}
-.car > figure{flex:0 0 calc((100% - 24px) / 4);scroll-snap-align:start}
+.car > figure{flex:0 0 calc((100% - 16px) / 2);scroll-snap-align:start}
+@media (min-width:1280px){.car{gap:32px}.car > figure{flex-basis:calc((100% - 96px) / 4)}}
 .carnav{display:flex;gap:8px;flex:none}
 .carbtn{width:48px;height:48px;border-radius:50%;border:1px solid #000000;background:transparent;color:#000000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease,color .2s ease,opacity .2s ease}
 .carbtn:hover{background:#000000;color:#ffffff}
 .carbtn:disabled{opacity:.25;cursor:default;background:transparent;color:#000000}
-@media (max-width:900px){.car > figure{flex-basis:calc((100% - 8px) / 2)}}
 </style>
 </head>
 <body>
@@ -197,10 +204,10 @@ section[id]{scroll-margin-top:104px}
 <!-- Custom Image + Featured List: voordelen -->
 <section id="g-voordelen" style="background: #f3f3f4; padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
 <div class="wrap split">
-<div style="flex: 2 1 560px; min-width: 0; padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box;">
+<div class="d8" style="box-sizing: border-box;">
 <div style="display: flex; flex-direction: column; gap: 16px;"><div style="aspect-ratio: 4 / 5; overflow: hidden; background: #dcdcdc;"><img class="img" src="assets/img/realisatie_residentieel_hoek.jpg" alt="Residentiële gevel met lichte keramische platen"></div><div style="aspect-ratio: 16 / 10; overflow: hidden; background: #dcdcdc;"><img class="img" src="assets/img/residentieel_hoek_tuin.jpg" alt="Residentiële gevel met lichte keramische platen in groot formaat"></div></div>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid #c4c4c4; box-sizing: border-box;">
+<div class="d4 rule-l" style="box-sizing: border-box;">
 <div style="position: sticky; top: 112px; display: flex; flex-direction: column; gap: 40px;">
 <div style="display: flex; flex-direction: column; gap: 20px;">
 <p class="label">Waarom keramiek</p>
@@ -267,12 +274,12 @@ section[id]{scroll-margin-top:104px}
 <!-- Video + Featured List: werkplaats -->
 <section style="padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
 <div class="wrap split" style="align-items: center;">
-<div style="flex: 2 1 560px; min-width: 0; padding-right: clamp(24px, 4vw, 64px); box-sizing: border-box;">
+<div class="d8" style="box-sizing: border-box;">
 <div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #dcdcdc;">
 <video controls="" preload="none" playsinline="" poster="assets/img/poster_zaagmachine.jpg" aria-label="Video: keramische platen worden op maat gezaagd in de werkplaats" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #000000;"><source src="assets/img/covarte_werkplaats.mp4" type="video/mp4"></video>
 </div>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid #c4c4c4; display: flex; flex-direction: column; gap: 40px; box-sizing: border-box;">
+<div class="d4 rule-l" style="display: flex; flex-direction: column; gap: 40px; box-sizing: border-box;">
 <div style="display: flex; flex-direction: column; gap: 20px;">
 <p class="label">Waarom Covarte</p>
 <h2 class="h2">Klaar om te plaatsen</h2>
@@ -384,7 +391,7 @@ section[id]{scroll-margin-top:104px}
 <script>
 (function(){var t=document.getElementById('g-stalen');if(!t)return;var b=document.querySelectorAll('[data-car]'),tg=0;
 function upd(){var m=t.scrollWidth-t.clientWidth-2;b[0].disabled=t.scrollLeft<=2;b[1].disabled=t.scrollLeft>=m;}
-b.forEach(function(x){x.addEventListener('click',function(){var f=t.querySelector('figure');var s=f?f.getBoundingClientRect().width+8:t.clientWidth*.8;var m=t.scrollWidth-t.clientWidth;tg=Math.max(0,Math.min(m,(Math.abs(tg-t.scrollLeft)>4?tg:t.scrollLeft)+s*Number(x.getAttribute('data-car'))));t.scrollTo({left:tg,behavior:'smooth'});});});
+b.forEach(function(x){x.addEventListener('click',function(){var f=t.querySelector('figure');var s=f?f.getBoundingClientRect().width+(parseFloat(getComputedStyle(t).columnGap)||16):t.clientWidth*.8;var m=t.scrollWidth-t.clientWidth;tg=Math.max(0,Math.min(m,(Math.abs(tg-t.scrollLeft)>4?tg:t.scrollLeft)+s*Number(x.getAttribute('data-car'))));t.scrollTo({left:tg,behavior:'smooth'});});});
 t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
 </script>
 <script src="ls-bar.js" data-brand="Covarte" data-other="Coeck" data-other-url="https://juaror.github.io/coeck-voorstel/modules.html" defer></script>

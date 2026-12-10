@@ -85,7 +85,7 @@
     '.fb-who{font-size:13px;color:#555}.fb-who button{border:0;background:none;padding:0;color:var(--fb-accent);text-decoration:underline;text-underline-offset:3px}.fb-who[hidden]{display:none}' +
     '.fb-lbl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#555}' +
     '.fb-note{padding:10px 20px;font-size:12px;color:#8a5a00;background:#fff7e6}' +
-    '.fb-layer{position:absolute;top:0;left:0;width:0;height:0;z-index:2147483500}' +
+    '.fb-layer{position:absolute;top:0;left:0;width:100%;height:0;z-index:2147483500}' +
     '.fb-pin{position:absolute;width:30px;height:30px;margin:-30px 0 0 0;border:2px solid #fff;border-radius:50% 50% 50% 0;background:var(--fb-accent);color:#fff;font-size:12px;font-weight:600;line-height:26px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3);padding:0}' +
     '.fb-pin.is-res{background:#9a9a9a}' +
     '.fb-pin.is-new{background:#fff;border-color:var(--fb-accent);color:var(--fb-accent)}' +
@@ -183,7 +183,7 @@
     tops().forEach(function (c) {
       if (c.resolved && tab !== 'res' && openId !== c.id) return;
       var p = posOf(c), b = el('button', 'fb-pin' + (c.resolved ? ' is-res' : '') + (openId === c.id ? ' is-on' : ''), String(numberOf(c)));
-      b.type = 'button'; b.style.left = p.x + 'px'; b.style.top = p.y + 'px';
+      b.type = 'button'; b.style.left = Math.max(0, Math.min(p.x, (layer.clientWidth || document.documentElement.clientWidth) - 34)) + 'px'; b.style.top = p.y + 'px';
       b.setAttribute('aria-label', 'Comment ' + numberOf(c) + ' van ' + c.author);
       b.addEventListener('click', function (e) { e.stopPropagation(); openThread(c.id); });
       layer.appendChild(b);

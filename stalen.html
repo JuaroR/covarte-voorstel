@@ -12,7 +12,8 @@
 [hidden]{display:none!important}
 body{margin:0;background:#ffffff}
 a{color:#000000}a:hover{color:#545454}
-.wrap{max-width:1440px;margin:0 auto;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px);box-sizing:border-box}
+.wrap{max-width:1440px;margin:0 auto;padding-left:16px;padding-right:16px;box-sizing:border-box}
+@media (min-width:1280px){.wrap{padding-left:32px;padding-right:32px}}
 .img{display:block;width:100%;height:100%;object-fit:cover}
 .label{font-weight:400;font-size:14px;line-height:22px;letter-spacing:2.5px;text-transform:uppercase;margin:0;color:#2b2b2b}
 .h2{margin:0;color:#000000;font-weight:600;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-1px}
@@ -24,9 +25,17 @@ a{color:#000000}a:hover{color:#545454}
 .nav .navlink{color:#000000;text-decoration:none;font-size:15px;letter-spacing:0.5px;padding:12px 0}
 .nav .navlink:hover{color:#545454}
 .nav .btn{min-height:44px;padding:0 22px;font-size:15px}
-.split{display:flex;flex-wrap:wrap}
-.col-a{flex:1 1 400px;min-width:0;box-sizing:border-box;padding-right:clamp(24px,4vw,64px);border-right:1px solid #c4c4c4}
-.col-b{flex:2 1 560px;min-width:0;box-sizing:border-box;padding-left:clamp(24px,4vw,64px)}
+.split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;row-gap:40px}
+.split > *{grid-column:1 / -1;min-width:0;box-sizing:border-box}
+@media (min-width:1280px){
+.split{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+.split > .d4,.split > .col-a{grid-column:span 4}
+.split > .d8,.split > .col-b{grid-column:span 8}
+.col-a,.rule-l{position:relative}
+.col-a::after{content:"";position:absolute;top:0;bottom:0;right:-16px;border-right:1px solid #c4c4c4}
+.rule-l::before{content:"";position:absolute;top:0;bottom:0;left:-16px;border-left:1px solid #c4c4c4}
+}
+@media (max-width:1279px){[style*="position: sticky"]{position:static!important}}
 .check{display:flex;gap:14px;align-items:flex-start;color:#000000;font-size:18px;line-height:28px}
 .check .dot{flex:0 0 10px;height:10px;border-radius:50%;background:#000000;margin-top:9px}
 .field{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px;color:#3a3a3a}
@@ -44,7 +53,7 @@ a{color:#000000}a:hover{color:#545454}
 .clink{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:#000000;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 
 .menubtn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid currentColor;background:transparent;cursor:pointer;padding:0}
-.mpanel{position:absolute;left:0;right:0;top:100%;z-index:30;background:#ffffff;padding:8px clamp(16px,4vw,56px) 24px;display:flex;flex-direction:column;box-shadow:0 16px 32px -16px rgba(0,0,0,0.3)}
+.mpanel{position:absolute;left:0;right:0;top:100%;z-index:30;background:#ffffff;padding:8px 16px 24px;display:flex;flex-direction:column;box-shadow:0 16px 32px -16px rgba(0,0,0,0.3)}
 .mpanel .ml{color:#000000;text-decoration:none;font-size:20px;line-height:28px;padding:14px 0;border-bottom:1px solid #ededed}
 .mpanel .btn{margin-top:20px}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;box-sizing:border-box}
@@ -55,9 +64,6 @@ a{color:#000000}a:hover{color:#545454}
 @media (max-width:900px){
 .nav .navlink,.nav .navcta{display:none}
 .menubtn{display:inline-flex}
-.split{row-gap:40px}
-.split > div{padding-left:0!important;padding-right:0!important;border-left:0!important;border-right:0!important;flex-basis:100%!important}
-.split > .col-b{flex-basis:100%!important}
 [style*="position: sticky"]{position:static!important}
 .split > div:has([style*="position: sticky"]){order:-1}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -247,12 +253,12 @@ section[id]{scroll-margin-top:104px}
 <!-- Featured List, weergave "tekst naast beeld" met meescrollende tekst -->
 <section style="padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(64px, 8vw, 128px);">
 <div class="wrap split">
-<div style="flex: 2 1 560px; min-width: 0; padding-right: clamp(24px, 4vw, 64px); display: flex; flex-direction: column; gap: 16px; box-sizing: border-box;">
+<div class="d8" style="display: flex; flex-direction: column; gap: 16px; box-sizing: border-box;">
 <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #dcdcdc;"><img class="img" src="assets/img/residentieel_hoek_tuin.jpg" alt="Residentiële gevel met lichte keramische platen in groot formaat"></div>
 <div style="aspect-ratio: 4 / 5; overflow: hidden; background: #dcdcdc;"><img class="img" src="assets/img/realisatie_hoogbouw.jpg" alt="Woontoren met keramische gevelbekleding over de volle hoogte"></div>
 <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #dcdcdc;"><img class="img" src="assets/img/realisatie_kantoor_glaskader.jpg" alt="Kantoorgebouw met keramische kaders rond glaspartijen"></div>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid #c4c4c4; box-sizing: border-box;">
+<div class="d4 rule-l" style="box-sizing: border-box;">
 <div style="position: sticky; top: 112px; display: flex; flex-direction: column; gap: 32px;">
 <p class="label">Realisaties</p>
 <h2 class="h2">Van staal naar gevel</h2>
